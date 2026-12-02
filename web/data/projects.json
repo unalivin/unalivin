@@ -1,0 +1,244 @@
+{
+   "spotlight_project_id": null,
+   "featured_projects": [],
+   "collaborative_projects": [],
+   "other_projects": [],
+   "community_projects": [],
+   "open_source_contributions": [
+      {
+         "repo": "Valenced/valenced-community-plugins",
+         "stars": 32,
+         "title": "featplugins: add Fix Images Quality",
+         "url": "https://github.com/Valenced/valenced-community-plugins/pull/53",
+         "status": "open"
+      },
+      {
+         "repo": "Valenced/valenced-community-plugins",
+         "stars": 32,
+         "title": "fixplugins/read-all-notifications: correct long-press and drag targeting",
+         "url": "https://github.com/Valenced/valenced-community-plugins/pull/49",
+         "status": "merged",
+         "merged_at": "2026-11-21"
+      },
+      {
+         "repo": "Valenced/valenced-community-plugins",
+         "stars": 32,
+         "title": "featplugins: add Read All Notifications",
+         "url": "https://github.com/Valenced/valenced-community-plugins/pull/43",
+         "status": "merged",
+         "merged_at": "2026-11-03"
+      },
+      {
+         "repo": "Valenced/valenced-community-plugins",
+         "stars": 32,
+         "title": "fixplugins/read-all-notifications: render button under favourites or DMs",
+         "url": "https://github.com/Valenced/valenced-community-plugins/pull/65",
+         "status": "open"
+      },
+      {
+         "repo": "microsoft/TypeScript",
+         "stars": 111938,
+         "title": "Compute the exit status of `tsc -b` for the whole build",
+         "url": "https://github.com/microsoft/TypeScript/pull/65719",
+         "status": "open"
+      }
+   ],
+   "community_discussions": [],
+   "demos": {
+      "13": {
+         "slider_label": "Details to follow.",
+         "hint": "Details to follow.",
+         "stack": "Details to follow.",
+         "before": {
+            "tag": "Details to follow.",
+            "caption": "Details to follow.",
+            "routes": [
+               {
+                  "listener": "Details to follow.",
+                  "env": "Blue",
+                  "state": "Details to follow."
+               },
+               {
+                  "listener": "Details to follow.",
+                  "env": "Green",
+                  "state": "Details to follow."
+               }
+            ]
+         },
+         "after": {
+            "tag": "Details to follow.",
+            "caption": "Details to follow.",
+            "routes": [
+               {
+                  "listener": "Details to follow.",
+                  "env": "Green",
+                  "state": "Details to follow."
+               },
+               {
+                  "listener": "Details to follow.",
+                  "env": "Blue",
+                  "state": "Details to follow."
+               }
+            ]
+         }
+      },
+      "49": {
+         "summary": "Details to follow.",
+         "footnote": "Details to follow.",
+         "nodes": {
+            "ingest": {
+               "title": "Details to follow.",
+               "detail": ["Details to follow."]
+            },
+            "train": {
+               "title": "Details to follow.",
+               "detail": ["Details to follow.", "Details to follow."]
+            },
+            "ensemble": {
+               "title": "Details to follow.",
+               "detail": ["Details to follow."]
+            },
+            "gate": {
+               "title": "Details to follow.",
+               "detail": ["Details to follow.", "Details to follow."]
+            },
+            "registry": {
+               "title": "Details to follow.",
+               "detail": ["Details to follow."]
+            },
+            "endpoint": {
+               "title": "Details to follow.",
+               "detail": ["Details to follow."]
+            },
+            "drift": {
+               "title": "Details to follow.",
+               "detail": ["Details to follow."]
+            },
+            "retrain": {
+               "title": "Details to follow.",
+               "detail": ["Details to follow."]
+            }
+         }
+      },
+      "52": {
+         "step_label": "Details to follow.",
+         "context": "Details to follow.",
+         "scripts": [
+            {
+               "id": "plan",
+               "label": "Details to follow.",
+               "lines": [
+                  {
+                     "kind": "cmd",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "out",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "cmd",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "out",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "out",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "cmd",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "note",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "note",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "note",
+                     "text": "Details to follow."
+                  }
+               ]
+            },
+            {
+               "id": "apply",
+               "label": "Details to follow.",
+               "lines": [
+                  {
+                     "kind": "cmd",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "out",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "out",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "out",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "note",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "note",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "note",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "note",
+                     "text": "Details to follow."
+                  }
+               ]
+            },
+            {
+               "id": "validate",
+               "label": "Details to follow.",
+               "lines": [
+                  {
+                     "kind": "cmd",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "cmd",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "out",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "cmd",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "out",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "cmd",
+                     "text": "Details to follow."
+                  },
+                  {
+                     "kind": "note",
+                     "text": "Details to follow."
+                  }
+               ]
+            }
+         ]
+      }
+   }
+}

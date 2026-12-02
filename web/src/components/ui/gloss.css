@@ -1,0 +1,33 @@
+.gloss-term {
+   appearance: none;
+   margin: 0;
+   padding: 0;
+   border: 0;
+   border-radius: 2px;
+   background: none;
+   color: inherit;
+   font: inherit;
+   letter-spacing: inherit;
+   text-align: inherit;
+   cursor: help;
+   text-decoration-line: underline;
+   text-decoration-style: dotted;
+   text-decoration-color: rgb(var(--ch-white) / 0.35);
+   text-decoration-thickness: 1px;
+   text-underline-offset: 3px;
+   transition:
+      text-decoration-color 0.16s ease-out,
+      color 0.16s ease-out;
+}
+
+.gloss-term[aria-expanded="true"] {
+   color: var(--color-accent-cyan);
+   text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+   .gloss-term:hover {
+      color: var(--color-accent-cyan);
+      text-decoration-color: currentColor;
+   }
+}

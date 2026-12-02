@@ -1,0 +1,44 @@
+{
+   "contact_options": [
+      {
+         "id": 1,
+         "icon": "MdOutlineEmail",
+         "title": "Email",
+         "value": "unalivin@proton.me",
+         "link": "mailto:unalivin@proton.me",
+         "message": "Email"
+      },
+      {
+         "id": 2,
+         "icon": "FaGithub",
+         "title": "GitHub",
+         "value": "unalivin",
+         "link": "https://github.com/unalivin",
+         "message": "View"
+      },
+      {
+         "id": 3,
+         "icon": "FaXTwitter",
+         "title": "X",
+         "value": "@unalivinx",
+         "link": "https://x.com/unalivinx",
+         "message": "View"
+      },
+      {
+         "id": 4,
+         "icon": "FiInstagram",
+         "title": "Instagram",
+         "value": "@unalivinx",
+         "link": "https://instagram.com/unalivinx",
+         "message": "View"
+      },
+      {
+         "id": 5,
+         "icon": "SiLeetcode",
+         "title": "LeetCode",
+         "value": "unalivin",
+         "link": "https://leetcode.com/u/unalivin/",
+         "message": "View"
+      }
+   ]
+}

@@ -1,0 +1,23 @@
+.sheet-handle {
+   position: relative;
+   flex-shrink: 0;
+   height: 20px;
+   cursor: grab;
+   touch-action: none;
+}
+
+.sheet-handle:active {
+   cursor: grabbing;
+}
+
+.sheet-handle::before {
+   content: "";
+   position: absolute;
+   top: 8px;
+   left: 50%;
+   width: 36px;
+   height: 4px;
+   margin-left: -18px;
+   border-radius: 999px;
+   background: rgb(var(--ch-white) / 0.24);
+}

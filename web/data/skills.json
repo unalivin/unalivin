@@ -1,0 +1,196 @@
+{
+   "networking": [
+      "Linux",
+      "Bash",
+      "Python",
+      "Lua",
+      "WebSockets",
+      "NSE",
+      "Network Security",
+      "Defensive Auditing",
+      "Protocols & Services",
+      "Attack Surface Management",
+      "Attack Path Analysis",
+      "Nmap",
+      "SARIF"
+   ],
+   "languages": [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "C++",
+      "Rust",
+      "Go",
+      "Java",
+      "Kotlin",
+      "C#",
+      "Lua",
+      "Bash",
+      "R",
+      "HCL",
+      "MySQL/SQL",
+      "HTML",
+      "CSS"
+   ],
+   "backend": [
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "REST API",
+      "GraphQL",
+      "JWT",
+      "OAuth",
+      "Multer",
+      "SQLAlchemy",
+      "Drizzle ORM",
+      "Mongoose",
+      "PostgreSQL",
+      "Neon",
+      "MongoDB",
+      "Redis",
+      "SQLite"
+   ],
+   "frontend": [
+      "React",
+      "Next.js",
+      "Astro",
+      "Vite",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Motion",
+      "Three.js",
+      "Redux",
+      "React Router",
+      "Preact",
+      "Vue",
+      "MUI",
+      "Chart.js",
+      "Axios",
+      "Lucide"
+   ],
+   "devops": [
+      "Terraform",
+      "Infrastructure as Code",
+      "tftest",
+      "PyTest",
+      "Packer",
+      "Checkov",
+      "Docker",
+      "GitHub Actions",
+      "CI/CD Pipelines",
+      "GitOps",
+      "Ansible",
+      "Jenkins"
+   ],
+   "ai_tools": [
+      "Claude Code",
+      "Kiro",
+      "MCP Protocol",
+      "AI Agent Frameworks",
+      "Anthropic SDK",
+      "OpenAI API",
+      "Cursor AI",
+      "GitHub Copilot"
+   ],
+   "tools_platforms": [
+      "Git/GitHub",
+      "VS Code",
+      "Jupyter Notebook",
+      "Postman",
+      "Figma",
+      "SonarQube",
+      "Vercel",
+      "Cloudflare Workers",
+      "Cloudflare R2",
+      "Render",
+      "GitHub Pages",
+      "pnpm",
+      "esbuild",
+      "Chrome Extensions",
+      "Unity",
+      "Canva",
+      "CapCut",
+      "Fyne",
+      "Android",
+      "Gradle",
+      "Android NDK",
+      "WebView",
+      "Termux"
+   ],
+   "cs_fundamentals": [
+      "Data Structures & Algorithms",
+      "System Design",
+      "Object-Oriented Programming",
+      "Computer Networks",
+      "Operating Systems",
+      "Software Engineering",
+      "Database Management Systems"
+   ],
+   "soft_skills": [
+      "Leadership",
+      "Problem Solving",
+      "Communication",
+      "Teamwork",
+      "Critical Thinking",
+      "Adaptability"
+   ],
+   "areas_of_interest": [
+      "Network Monitoring",
+      "Defensive Security",
+      "Network Automation",
+      "Detection & Incident Response",
+      "Backend Systems",
+      "Open Source",
+      "Attack Surface Management",
+      "Local-first Software",
+      "Android Apps"
+   ],
+   "hero_stack": [
+      "Linux",
+      "Python",
+      "Lua",
+      "Bash",
+      "TypeScript",
+      "JavaScript",
+      "C++",
+      "Rust",
+      "Go",
+      "Node.js",
+      "React",
+      "Git/GitHub",
+      "Next.js",
+      "MongoDB"
+   ],
+   "categories": {
+      "networking": {
+         "label": "Networking & Security"
+      },
+      "languages": {
+         "label": "Languages"
+      },
+      "backend": {
+         "label": "Backend & Databases"
+      },
+      "frontend": {
+         "label": "Frontend"
+      },
+      "devops": {
+         "label": "DevOps & IaC"
+      },
+      "ai_tools": {
+         "label": "AI Developer Tools"
+      },
+      "tools_platforms": {
+         "label": "Tools & Platforms"
+      },
+      "cs_fundamentals": {
+         "label": "CS Fundamentals"
+      },
+      "soft_skills": {
+         "label": "Soft Skills"
+      },
+      "areas_of_interest": {
+         "label": "Areas of Interest"
+      }
+   }
+}

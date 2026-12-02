@@ -1,0 +1,45 @@
+.entry-chips {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+}
+
+.entry-chips span {
+   padding: 3px 8px;
+   border: 1px solid var(--color-border);
+   border-radius: 6px;
+   color: var(--color-text-secondary);
+   font-family: var(--font-mono);
+   font-size: 11px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+   .entry-card {
+      position: relative;
+   }
+
+   .entry-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 1px;
+      border-radius: inherit;
+      background: radial-gradient(
+         260px circle at var(--mx, -999px) var(--my, -999px),
+         color-mix(in srgb, var(--entry-accent) 85%, white),
+         transparent 70%
+      );
+      mask:
+         linear-gradient(#000 0 0) content-box,
+         linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+   }
+
+   .entry-card:hover::before {
+      opacity: 1;
+   }
+}

@@ -1,0 +1,158 @@
+import { motion, AnimatePresence } from "motion/react";
+import { UserPlus } from "lucide-react";
+import Toast from "@components/ui/Toast";
+import { getContactOptions } from "@data/contact";
+import { getSectionCopy } from "@data/sections";
+import { rotateInUp, staggerContainer, staggerItem } from "@utils/animations";
+import { DURATION, MAX_WIDTH_FORM, TEXT_MUTED } from "@/constants/theme";
+import useBreakpoint from "@hooks/useBreakpoint";
+import PageSection from "@components/layout/PageSection";
+import ContactCard from "./ContactCard";
+import ContactForm from "./ContactForm";
+import SendConfirmation from "./SendConfirmation";
+import useContactForm from "./useContactForm";
+
+const VCARD_HREF = `${import.meta.env.BASE_URL}unalivin.vcf`;
+
+const Contact = () => {
+   const { isMobile } = useBreakpoint();
+   const contactOptions = getContactOptions();
+   const { title, subtitle, vcard } = getSectionCopy("contact");
+
+   const {
+      formRef,
+      formData,
+      send,
+      handleChange,
+      handleSubmit,
+      dismissToast,
+      resetConfirmation,
+   } = useContactForm();
+
+   return (
+      <PageSection
+         id="contact"
+         title={title}
+         subtitle={subtitle}
+         maxWidth={MAX_WIDTH_FORM}
+      >
+         <motion.div
+            style={{
+               maxWidth: MAX_WIDTH_FORM,
+               margin: "0 auto",
+               display: "grid",
+               gap: isMobile ? 24 : 32,
+               gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : "2fr 3fr",
+            }}
+            variants={staggerContainer}
+         >
+            <motion.div
+               style={{ display: "flex", flexDirection: "column", gap: 12 }}
+               variants={staggerContainer}
+            >
+               {contactOptions.map((option) => (
+                  <ContactCard
+                     key={option.id}
+                     option={option}
+                     isMobile={isMobile}
+                  />
+               ))}
+
+               <motion.div
+                  variants={staggerItem}
+                  style={{
+                     display: "flex",
+                     flexDirection: "column",
+                     alignItems: isMobile ? "stretch" : "flex-start",
+                     gap: 6,
+                     marginTop: 4,
+                  }}
+               >
+                  <a
+                     href={VCARD_HREF}
+                     download="unalivin.vcf"
+                     className="btn-outline"
+                     aria-describedby="contact-vcard-hint"
+                     style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 8,
+                        minHeight: 44,
+                        padding: "8px 16px",
+                        fontSize: 14,
+                        textDecoration: "none",
+                     }}
+                  >
+                     <UserPlus
+                        aria-hidden="true"
+                        style={{ width: 16, height: 16 }}
+                     />
+                     {vcard.label}
+                  </a>
+                  <p
+                     id="contact-vcard-hint"
+                     style={{
+                        fontSize: 12,
+                        color: TEXT_MUTED,
+                        textAlign: isMobile ? "center" : "left",
+                     }}
+                  >
+                     {vcard.hint}
+                  </p>
+               </motion.div>
+            </motion.div>
+
+            <motion.div variants={rotateInUp}>
+               <AnimatePresence mode="wait">
+                  {send.status === "sent" ? (
+                     <motion.div
+                        key="confirm"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: DURATION.default }}
+                     >
+                        <SendConfirmation
+                           onReset={resetConfirmation}
+                           senderName={send.name}
+                        />
+                     </motion.div>
+                  ) : (
+                     <motion.div
+                        key="form"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: DURATION.quick }}
+                     >
+                        <ContactForm
+                           formRef={formRef}
+                           formData={formData}
+                           isLoading={false}
+                           isMobile={isMobile}
+                           emailError={
+                              send.status === "error" && send.field === "email"
+                                 ? send.message
+                                 : ""
+                           }
+                           onChange={handleChange}
+                           onSubmit={handleSubmit}
+                        />
+                     </motion.div>
+                  )}
+               </AnimatePresence>
+
+               <Toast
+                  message={send.status === "error" ? send.message : ""}
+                  type="error"
+                  visible={send.status === "error" && send.toast}
+                  onClose={dismissToast}
+               />
+            </motion.div>
+         </motion.div>
+      </PageSection>
+   );
+};
+
+export default Contact;

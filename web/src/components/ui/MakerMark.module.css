@@ -1,0 +1,43 @@
+.mark {
+   display: inline-flex;
+   flex-shrink: 0;
+   line-height: 0;
+   vertical-align: middle;
+}
+.mark[data-animated="true"][data-active="true"] svg {
+   animation: mark-float 4s ease-in-out infinite;
+}
+@keyframes mark-float {
+   50% {
+      transform: translateY(-4px);
+   }
+}
+
+.eyes {
+   transform-box: fill-box;
+   transform-origin: center;
+}
+.mark[data-animated="true"][data-active="true"] .eyes {
+   animation: bot-blink 5s infinite;
+}
+.mark[data-animated="true"][data-active="true"] .halo {
+   transform-box: fill-box;
+   transform-origin: center;
+   animation: bot-pulse 2.4s ease-in-out infinite;
+}
+@keyframes bot-blink {
+   0%,
+   92%,
+   100% {
+      transform: scaleY(1);
+   }
+   95% {
+      transform: scaleY(0.1);
+   }
+}
+@keyframes bot-pulse {
+   50% {
+      transform: scale(1.35);
+      opacity: 0.1;
+   }
+}

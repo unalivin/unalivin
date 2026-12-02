@@ -1,0 +1,14 @@
+{
+   "professional_experience": [
+      {
+         "id": 1,
+         "date": "May 2026 - Present",
+         "title": "Lead Developer",
+         "company": "Sonix-Devs",
+         "location": "Greece",
+         "summary": "Lead development of security-focused software at Sonix-Devs, plus open-source network and monitoring tools.",
+         "link": "https://github.com/Sonix-Devs"
+      }
+   ],
+   "positions_of_responsibility": []
+}

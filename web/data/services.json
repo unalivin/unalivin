@@ -1,0 +1,86 @@
+[
+   {
+      "id": 1,
+      "key": "forward-deployed",
+      "title": "Network monitoring",
+      "summary": "Know what is exposed and what is about to break.",
+      "list": [
+         "Certificate expiry and DNS change monitoring",
+         "Attack surface inventory and scope control",
+         "Open port and service tracking",
+         "Routing and topology analysis"
+      ]
+   },
+   {
+      "id": 2,
+      "key": "landing-zones",
+      "title": "Security baselines and audits",
+      "summary": "Check systems against a known good state.",
+      "list": [
+         "Network device configuration audits",
+         "Hardening baselines and drift checks",
+         "Cloud and Kubernetes posture reviews",
+         "Findings tracked through to the fix"
+      ]
+   },
+   {
+      "id": 3,
+      "key": "iac-cicd",
+      "title": "Pipeline and supply chain security",
+      "summary": "Catch problems before they ship.",
+      "list": [
+         "CI/CD pipeline hardening",
+         "Secrets scanning in code and history",
+         "Software bills of materials",
+         "Infrastructure-as-code review"
+      ]
+   },
+   {
+      "id": 4,
+      "key": "cloud-networking",
+      "title": "Network automation",
+      "summary": "Routine changes made repeatable and safe.",
+      "list": [
+         "Device and fleet operations",
+         "Dry-run first, rollback ready",
+         "Change workflows with an audit trail",
+         "Command-line tools for operators"
+      ]
+   },
+   {
+      "id": 5,
+      "key": "mlops-genai",
+      "title": "Detection and incident response",
+      "summary": "Turn raw logs into something an analyst can act on.",
+      "list": [
+         "Detection rules and log analysis",
+         "Search and correlation across events",
+         "Incident timelines and workflows",
+         "Threat intelligence enrichment"
+      ]
+   },
+   {
+      "id": 6,
+      "key": "agent-tooling",
+      "title": "Analysis and forensics",
+      "summary": "Careful work on evidence and suspicious input.",
+      "list": [
+         "Phishing email analysis",
+         "Digital forensics and evidence handling",
+         "Vulnerability tracking and triage",
+         "Attack path analysis across assets and identities"
+      ]
+   },
+   {
+      "id": 7,
+      "key": "full-stack",
+      "title": "Websites and backend systems",
+      "summary": "The web side of the work.",
+      "list": [
+         "Websites and web apps",
+         "Backend services and databases",
+         "Desktop, terminal and Android apps",
+         "Open-source maintenance"
+      ]
+   }
+]

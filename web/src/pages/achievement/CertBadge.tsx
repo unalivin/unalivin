@@ -1,0 +1,225 @@
+import { useState } from "react";
+import { motion, type Variants } from "motion/react";
+import {
+   AMBER,
+   LAVENDER_LIGHT,
+   DURATION,
+   EASING,
+   LAVENDER_SOFT,
+   RED,
+   TEXT_MUTED,
+   TEXT_PRIMARY,
+   MONO_FONT,
+} from "@/constants/theme";
+import { VIEWPORT_MARGIN } from "@utils/animations";
+import { credlyThumb } from "@utils/credlyThumb";
+import { fillTemplate } from "@utils/fillTemplate";
+import { getSectionCopy } from "@data/sections";
+import { newTabLabel } from "@data/ui";
+import useMotionPreference from "@hooks/useMotionPreference";
+
+const COPY = getSectionCopy("achievements").certifications;
+
+interface CertBadgeProps {
+   name: string;
+   imageUrl: string;
+   badgeUrl: string;
+   level?: string;
+   expiryDate?: string;
+   size: number;
+   floatDelay: number;
+   entranceDelay: number;
+}
+
+const LEVEL_COLOR: Record<string, string> = {
+   Associate: LAVENDER_LIGHT,
+   Foundational: LAVENDER_SOFT,
+};
+const SESSION_TIME = Date.now();
+const EXPIRY_WARNING_DAYS = 90;
+const DAY_MS = 86_400_000;
+const MAX_STAGGER_S = 0.3;
+
+const HOVER = "hover";
+const FLOAT_REST = "translateY(0px)";
+const FLOAT_KEYFRAMES = [FLOAT_REST, "translateY(-8px)", FLOAT_REST];
+const FLOAT_EASE = FLOAT_KEYFRAMES.slice(1).map(() => "easeInOut" as const);
+const IMAGE_SPRING = { type: "spring", stiffness: 300, damping: 20 } as const;
+
+const floatVariants: Variants = {
+   [HOVER]: {
+      transform: FLOAT_REST,
+      transition: { duration: DURATION.default },
+   },
+};
+const imageVariants: Variants = { [HOVER]: { scale: 1.08 } };
+const nameVariants: Variants = { [HOVER]: { color: TEXT_PRIMARY } };
+
+interface ExpiryMeta {
+   label: string;
+   color: string;
+}
+
+const getExpiryMeta = (expiryDate?: string): ExpiryMeta | null => {
+   if (!expiryDate) return null;
+   const expiry = new Date(`${expiryDate}T00:00:00Z`);
+   const daysUntilExpiry = Math.ceil(
+      (expiry.getTime() - SESSION_TIME) / DAY_MS,
+   );
+   const when = expiry.toLocaleDateString("en-US", {
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+   });
+   if (daysUntilExpiry < 0) {
+      return { label: fillTemplate(COPY.expired, { when }), color: RED };
+   }
+   const label = fillTemplate(COPY.expires, { when });
+   if (daysUntilExpiry <= EXPIRY_WARNING_DAYS) return { label, color: AMBER };
+   return { label, color: TEXT_MUTED };
+};
+
+const CertBadge = ({
+   name,
+   imageUrl,
+   badgeUrl,
+   level,
+   expiryDate,
+   size,
+   floatDelay,
+   entranceDelay,
+}: CertBadgeProps) => {
+   const { preference, reducedMotion } = useMotionPreference();
+   const [useOriginal, setUseOriginal] = useState(false);
+   const accent = LEVEL_COLOR[level ?? ""] ?? LAVENDER_LIGHT;
+   const expiryMeta = getExpiryMeta(expiryDate);
+   const ariaLabel = [
+      fillTemplate(COPY.credential, { name }),
+      level && fillTemplate(COPY.level, { level }),
+      expiryMeta?.label,
+   ]
+      .filter(Boolean)
+      .join(", ");
+   const hover = reducedMotion ? undefined : HOVER;
+   const floatLoop = reducedMotion
+      ? undefined
+      : {
+           transform: FLOAT_KEYFRAMES,
+           transition: {
+              duration: 3,
+              repeat: Infinity,
+              ease: FLOAT_EASE,
+              delay: floatDelay,
+           },
+        };
+
+   return (
+      <motion.a
+         href={badgeUrl}
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label={newTabLabel(ariaLabel)}
+         initial={{ opacity: 0, y: 24 }}
+         whileInView={{ opacity: 1, y: 0 }}
+         viewport={{ once: true, margin: VIEWPORT_MARGIN }}
+         transition={{
+            delay: Math.min(entranceDelay, MAX_STAGGER_S),
+            duration: 0.5,
+            ease: EASING.cinematic,
+         }}
+         whileHover={hover}
+         whileFocus={hover}
+         style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 8,
+            cursor: "pointer",
+            textDecoration: "none",
+            position: "relative",
+         }}
+      >
+         <motion.div
+            key={preference}
+            animate={floatLoop}
+            variants={floatVariants}
+         >
+            <motion.img
+               src={useOriginal ? imageUrl : credlyThumb(imageUrl)}
+               onError={() => setUseOriginal(true)}
+               alt={name}
+               loading="lazy"
+               width={size}
+               height={size}
+               variants={imageVariants}
+               transition={IMAGE_SPRING}
+               style={{
+                  width: size,
+                  height: size,
+                  objectFit: "contain",
+               }}
+            />
+         </motion.div>
+
+         <div
+            style={{
+               display: "flex",
+               flexDirection: "column",
+               alignItems: "center",
+               gap: 4,
+               minHeight: expiryMeta ? 58 : 42,
+            }}
+         >
+            <motion.span
+               variants={nameVariants}
+               style={{
+                  fontSize: 11,
+                  fontWeight: 600,
+                  fontFamily: MONO_FONT,
+                  color: TEXT_MUTED,
+                  textAlign: "center",
+                  maxWidth: size + 20,
+                  lineHeight: 1.2,
+                  display: "-webkit-box",
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+               }}
+            >
+               {name}
+            </motion.span>
+            {level && (
+               <span
+                  style={{
+                     fontSize: 11,
+                     fontWeight: 700,
+                     textTransform: "uppercase",
+                     letterSpacing: "0.08em",
+                     color: accent,
+                     padding: "2px 8px",
+                     borderRadius: 4,
+                     border: `1px solid ${accent}30`,
+                     background: `${accent}08`,
+                  }}
+               >
+                  {level}
+               </span>
+            )}
+            {expiryMeta && (
+               <span
+                  style={{
+                     fontSize: 11,
+                     fontWeight: 600,
+                     letterSpacing: "0.04em",
+                     color: expiryMeta.color,
+                  }}
+               >
+                  {expiryMeta.label}
+               </span>
+            )}
+         </div>
+      </motion.a>
+   );
+};
+
+export default CertBadge;
