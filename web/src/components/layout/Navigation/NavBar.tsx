@@ -2,6 +2,7 @@ import { memo, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, Search, X } from "lucide-react";
 import { setPaletteOpen } from "@utils/paletteState";
+import useLiquidGlass from "@hooks/useLiquidGlass";
 import {
    DURATION,
    EASING,
@@ -15,6 +16,11 @@ import DesktopNav from "./DesktopNav";
 import type { NavSection } from "./Nav";
 
 const COPY = getUiCopy().nav;
+const NAV_GLASS = {
+   specular: 0.6,
+   radius: 0,
+   open: ["top", "left", "right"],
+} as const;
 
 interface NavBarProps {
    scrolled: boolean;
@@ -54,6 +60,7 @@ const NavBar = ({
    onNavigate,
    onToggleMenu,
 }: NavBarProps) => {
+   const glassRef = useLiquidGlass<HTMLElement>(NAV_GLASS);
    const desktopSections = useMemo(
       () => sections.filter((s) => s.id !== "contact"),
       [sections],
@@ -61,6 +68,7 @@ const NavBar = ({
 
    return (
       <motion.nav
+         ref={glassRef}
          className="lg-nav"
          layoutRoot
          style={{
