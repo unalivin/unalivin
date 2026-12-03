@@ -21,35 +21,43 @@
          "rating_history": [],
          "submission_weeks": [
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 14, 3, 0, 6, 4
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            14, 3, 0, 0, 10, 0
          ]
       },
       "github": {
          "username": "unalivin",
          "url": "https://github.com/unalivin",
-         "contributions": 727,
-         "pull_requests": 17,
-         "longest_streak": 20,
+         "contributions": 604,
+         "pull_requests": 18,
+         "longest_streak": 15,
          "languages": [
             {
+               "name": "TypeScript",
+               "percent": 61.1
+            },
+            {
                "name": "Go",
-               "percent": 98.9
+               "percent": 28.7
+            },
+            {
+               "name": "JavaScript",
+               "percent": 5.8
+            },
+            {
+               "name": "CSS",
+               "percent": 3.7
+            },
+            {
+               "name": "HTML",
+               "percent": 0.4
             },
             {
                "name": "Makefile",
-               "percent": 0.6
-            },
-            {
-               "name": "Python",
-               "percent": 0.3
-            },
-            {
-               "name": "Shell",
                "percent": 0.2
             }
          ],
-         "fetched": "2026-11-28"
+         "fetched": "2026-12-03"
       }
    }
 }

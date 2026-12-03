@@ -1,5 +1,11 @@
 [
    {
+      "date": "2026-12-03",
+      "type": "oss",
+      "text": "Merged into Valenced/valenced-community-plugins: fixplugins/read-all-notifications: render button under favourites or DMs",
+      "link": "https://github.com/Valenced/valenced-community-plugins/pull/65"
+   },
+   {
       "date": "2026-11-21",
       "type": "oss",
       "text": "Merged into Valenced/valenced-community-plugins: fixplugins/read-all-notifications: correct long-press and drag targeting",
