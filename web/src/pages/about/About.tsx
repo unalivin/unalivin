@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { motion, type Variants } from "motion/react";
 import { getAbout } from "@data/personal";
 import { getSectionCopy } from "@data/sections";
@@ -37,15 +36,12 @@ const About = () => {
    const { title, subtitle } = getSectionCopy("about");
    const { isMobile } = useBreakpoint();
 
-   const highlights = useMemo(
-      () => [
-         aboutInfo.current_role,
-         aboutInfo.languages,
-         aboutInfo.specialization,
-         aboutInfo.availability,
-      ],
-      [aboutInfo],
-   );
+   const highlights = [
+      aboutInfo.current_role,
+      aboutInfo.languages,
+      aboutInfo.specialization,
+      aboutInfo.availability,
+   ];
 
    return (
       <PageSection id="about" title={title} subtitle={subtitle}>

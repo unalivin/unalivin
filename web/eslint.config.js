@@ -42,6 +42,7 @@ export default [
             { allowConstantExport: true },
          ],
          "no-unused-vars": "off",
+         "no-empty": ["error", { allowEmptyCatch: true }],
          "@typescript-eslint/no-unused-vars": [
             "error",
             {
@@ -68,6 +69,12 @@ export default [
                ],
             },
          ],
+      },
+   },
+   {
+      files: ["src/pages/services/ServiceAnimation.tsx"],
+      rules: {
+         "@eslint-react/dom-no-dangerously-set-innerhtml": "off",
       },
    },
    {
