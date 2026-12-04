@@ -4,8 +4,7 @@ import {
 } from "./glass/displacementField";
 import { GLASS_PROFILE } from "./glass/profile";
 
-export const GLASS_SELECTOR =
-   ".glass-card, .lg-nav, .lg-pop, .lg-chip, .palette";
+export const GLASS_SELECTOR = ".glass-card, .lg-pop, .lg-chip, .palette";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ACTIVE_CLASS = "lg-refract";

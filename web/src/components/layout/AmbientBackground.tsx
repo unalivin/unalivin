@@ -10,10 +10,12 @@ const AmbientBackground = () => (
          zIndex: -1,
          pointerEvents: "none",
          transform: "translateZ(0)",
-         backgroundColor: "#000",
-         backgroundImage:
-            "radial-gradient(rgb(var(--ch-white) / 0.05) 1px, transparent 1px)",
-         backgroundSize: "28px 28px",
+         backgroundColor: "#121211",
+         backgroundImage: [
+            "radial-gradient(circle, rgb(228 223 214 / 0.11) 1.2px, transparent 1.6px)",
+            "radial-gradient(circle, rgb(228 223 214 / 0.07) 0.8px, transparent 1.2px)",
+         ].join(", "),
+         backgroundSize: "96px 96px, 24px 24px",
       }}
    />
 );

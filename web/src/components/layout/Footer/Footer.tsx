@@ -4,7 +4,13 @@ import { staggerContainer } from "@utils/animations";
 import usePauseOffscreen, { SECTION_MARGIN } from "@hooks/usePauseOffscreen";
 import { MONO_FONT, TEXT_PRIMARY } from "@/constants/theme";
 import { getUiCopy } from "@data/ui";
-import FooterContent from "./FooterContent";
+import { getName } from "@data/personal";
+import { fillTemplate } from "@utils/fillTemplate";
+import FooterEndNote from "./FooterEndNote";
+import FooterSocial from "./FooterSocial";
+
+const COPY = getUiCopy().footer;
+const CURRENT_YEAR = new Date().getFullYear();
 
 const KONAMI: string[] = [
    "ArrowUp",
@@ -42,19 +48,13 @@ const Footer = () => {
    }, []);
 
    return (
-      <footer
-         ref={footerRef}
-         style={{
-            position: "relative",
-            borderTop: "1px solid rgb(var(--ch-white) / 0.06)",
-         }}
-      >
+      <footer ref={footerRef} style={{ position: "relative" }}>
          <motion.div
             style={{
                display: "flex",
                flexDirection: "column",
-               gap: 24,
-               padding: "56px 24px 40px",
+               gap: 16,
+               padding: "40px 24px 24px",
                maxWidth: 1280,
                margin: "0 auto",
             }}
@@ -63,7 +63,9 @@ const Footer = () => {
             whileInView="visible"
             viewport={{ once: true }}
          >
-            <FooterContent />
+            <FooterEndNote>
+               <FooterSocial />
+            </FooterEndNote>
 
             {easterEgg && (
                <motion.div
@@ -81,9 +83,19 @@ const Footer = () => {
                      alignSelf: "center",
                   }}
                >
-                  {getUiCopy().footer.easter_egg}
+                  {COPY.easter_egg}
                </motion.div>
             )}
+
+            <div className="footer-legal">
+               <p>
+                  {fillTemplate(COPY.copyright, {
+                     year: CURRENT_YEAR,
+                     name: getName(),
+                  })}
+               </p>
+               <p>{COPY.disclaimer}</p>
+            </div>
          </motion.div>
       </footer>
    );

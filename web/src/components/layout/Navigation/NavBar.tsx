@@ -60,7 +60,6 @@ const NavBar = ({
 
    return (
       <motion.nav
-         className="lg-nav"
          layoutRoot
          style={{
             position: "fixed",
@@ -70,8 +69,8 @@ const NavBar = ({
             zIndex: 50,
             height: 64,
             backgroundColor: scrolled
-               ? "rgb(var(--ch-bg) / 0.28)"
-               : "rgb(var(--ch-bg) / 0.08)",
+               ? "rgb(var(--ch-bg) / 0.94)"
+               : "rgb(var(--ch-bg) / 0)",
             transition: "background-color 0.3s",
          }}
          initial={{ y: -80, opacity: 0 }}

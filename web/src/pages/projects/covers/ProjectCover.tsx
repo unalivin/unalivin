@@ -68,7 +68,7 @@ const ProjectCover = ({ projectId, accent }: ProjectCoverProps) => {
             position: "relative",
             overflow: "hidden",
             borderBottom: "1px solid rgba(255,255,255,0.06)",
-            background: "#000000",
+            background: "#121211",
          }}
       >
          {media}

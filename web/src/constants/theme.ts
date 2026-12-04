@@ -17,8 +17,8 @@ export const TEXT_PRIMARY = "#ededed";
 export const TEXT_SECONDARY = "#b8b8b8";
 export const TEXT_MUTED = "#9a9a9a";
 
-export const BG_PRIMARY = "#000000";
-export const BG_CARD = "#0a0a0a";
+export const BG_PRIMARY = "#121211";
+export const BG_CARD = "#191918";
 
 export const GLASS_BORDER = "rgba(255, 255, 255, 0.08)";
 

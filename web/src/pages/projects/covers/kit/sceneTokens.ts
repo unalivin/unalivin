@@ -7,8 +7,8 @@ export interface TintProps {
 }
 
 export { BG_PRIMARY as INK } from "@/constants/theme";
-export const BASE_GRADIENT = `linear-gradient(160deg, #0a0a0a 0%, ${BG_PRIMARY} 60%)`;
-export const PANEL_SOLID = "#0a0a0a";
+export const BASE_GRADIENT = `linear-gradient(160deg, #181817 0%, ${BG_PRIMARY} 60%)`;
+export const PANEL_SOLID = "#181817";
 export const W03 = "rgba(255,255,255,0.03)";
 export const W06 = "rgba(255,255,255,0.06)";
 export const W10 = "rgba(255,255,255,0.10)";

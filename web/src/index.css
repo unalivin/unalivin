@@ -9,11 +9,11 @@
       "Bricolage Grotesque Variable", "Bricolage Grotesque", "Inter Variable",
       system-ui, sans-serif;
 
-   --color-bg-primary: #000000;
-   --color-bg-secondary: #0a0a0a;
-   --color-bg-tertiary: #141414;
-   --color-bg-card: #0a0a0a;
-   --color-bg-card-hover: #141414;
+   --color-bg-primary: #121211;
+   --color-bg-secondary: #181817;
+   --color-bg-tertiary: #20201e;
+   --color-bg-card: #191918;
+   --color-bg-card-hover: #20201e;
    --color-border: #262626;
    --color-border-hover: #e4dfd6;
    --color-border-glow: #e4dfd6;
@@ -44,12 +44,12 @@
    --ch-white: 255 255 255;
    --ch-black: 0 0 0;
    --ch-text: 255 255 255;
-   --ch-bg: 0 0 0;
-   --ch-bg-sec: 10 10 10;
-   --ch-card: 10 10 10;
-   --ch-glass: 20 20 20;
-   --ch-glass-h: 38 38 38;
-   --ch-bg-mid: 5 5 5;
+   --ch-bg: 18 18 17;
+   --ch-bg-sec: 24 24 23;
+   --ch-card: 25 25 24;
+   --ch-glass: 30 30 29;
+   --ch-glass-h: 44 44 42;
+   --ch-bg-mid: 21 21 20;
 }
 
 @layer base {
@@ -227,16 +227,6 @@ html[data-motion="reduced"]
 @media (hover: hover) {
    html[data-motion="reduced"] :is(.btn-primary, .btn-outline, .btn-pill):hover,
    html[data-motion="reduced"] .project-card:hover .project-cover-img {
-      transform: none;
-   }
-}
-
-html[data-motion="reduced"] .footer-link:focus-visible::after {
-   transform: none;
-}
-
-@media (hover: hover) {
-   html[data-motion="reduced"] .footer-link:hover::after {
       transform: none;
    }
 }
@@ -470,12 +460,6 @@ html[data-motion="reduced"] .project-action:active {
    transition: background-color 0.3s var(--ease-standard);
 }
 
-.lg-nav {
-   -webkit-backdrop-filter: blur(16px) saturate(1.3);
-   backdrop-filter: blur(16px) saturate(1.3);
-   box-shadow: 0 8px 30px rgb(var(--ch-black) / 0.3);
-}
-
 .lg-pop {
    background: rgb(var(--ch-white) / 0.07);
    -webkit-backdrop-filter: blur(18px) saturate(1.3);
@@ -519,10 +503,6 @@ html[data-motion="reduced"] .project-action:active {
       inset 0 0 32px rgb(var(--ch-white) / 0.035);
 }
 
-.lg-nav.lg-refract {
-   box-shadow: 0 8px 30px rgb(var(--ch-black) / 0.3);
-}
-
 @media (hover: hover) and (pointer: fine) {
    .glass-card.lg-refract:hover {
       background: var(--lg-sheen), rgb(var(--ch-white) / 0.05);
@@ -531,7 +511,6 @@ html[data-motion="reduced"] .project-action:active {
 
 @media (prefers-reduced-transparency: reduce) {
    .glass-card,
-   .lg-nav,
    .lg-pop,
    .lg-chip {
       -webkit-backdrop-filter: none !important;
@@ -1094,42 +1073,6 @@ html[data-motion="reduced"] .face-mark {
    background-size: 40% 100%;
    animation: shimmer 1.5s ease-in-out infinite;
    pointer-events: none;
-}
-
-.footer-link {
-   position: relative;
-   width: fit-content;
-}
-
-.footer-link::before {
-   content: "";
-   position: absolute;
-   inset-block: 0;
-   inset-inline-start: 0;
-   width: max(100%, 44px);
-}
-
-.footer-link::after {
-   content: "";
-   position: absolute;
-   left: 0;
-   right: 0;
-   bottom: 2px;
-   height: 1px;
-   background: currentColor;
-   transform: scaleX(0);
-   transform-origin: left;
-   transition: transform 0.25s ease;
-}
-
-.footer-link:focus-visible::after {
-   transform: scaleX(1);
-}
-
-@media (hover: hover) {
-   .footer-link:hover::after {
-      transform: scaleX(1);
-   }
 }
 
 @media print {

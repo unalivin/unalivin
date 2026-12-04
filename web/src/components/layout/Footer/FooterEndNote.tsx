@@ -118,7 +118,7 @@ const HoldToCopy = ({ email }: { email: string }) => {
    );
 };
 
-const FooterEndNote = () => {
+const FooterEndNote = ({ children }: { children?: React.ReactNode }) => {
    const emailOption = getContactOptions().find((option) =>
       option.link.startsWith("mailto:"),
    );
@@ -130,10 +130,13 @@ const FooterEndNote = () => {
          <p className="display-heading footer-endnote-line">
             <AccentText text={COPY.end_line} />
          </p>
-         {email && isMobile && emailOption && (
-            <SlideToContact href={emailOption.link} />
-         )}
-         {email && !isMobile && <HoldToCopy email={email} />}
+         <div className="footer-actions">
+            {email && isMobile && emailOption && (
+               <SlideToContact href={emailOption.link} />
+            )}
+            {email && !isMobile && <HoldToCopy email={email} />}
+            {children}
+         </div>
       </div>
    );
 };

@@ -28,7 +28,7 @@ const TILE_HOVER: TargetAndTransition = {
    scale: 1.1,
    y: -2,
    color: LAVENDER_LIGHT,
-   backgroundColor: "rgba(77, 124, 255, 0.08)",
+   backgroundColor: "rgba(228, 223, 214, 0.08)",
 };
 const TILE_TAP: TargetAndTransition = { scale: 0.9 };
 const COLOR_TWEEN: Transition = {
@@ -49,7 +49,7 @@ const FooterSocial = () => (
          display: "flex",
          flexWrap: "wrap",
          alignItems: "center",
-         justifyContent: "flex-start",
+         justifyContent: "center",
          gap: 12,
       }}
       variants={staggerItem}
