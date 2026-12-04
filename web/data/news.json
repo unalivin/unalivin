@@ -16,5 +16,12 @@
       "type": "oss",
       "text": "Merged into Valenced/valenced-community-plugins: featplugins: add Read All Notifications",
       "link": "https://github.com/Valenced/valenced-community-plugins/pull/43"
+   },
+   {
+      "date": "2026-10-25",
+      "type": "community",
+      "text": "Accepted answer on community/community: I built BayesCI a Bayesian GitHub Action for debugging failed C/C++ builds. Looking for feedback",
+      "link": "https://github.com/orgs/community/discussions/211248",
+      "impact": "minor"
    }
 ]

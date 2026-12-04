@@ -8,14 +8,14 @@
       {
          "repo": "Valenced/valenced-community-plugins",
          "stars": 34,
-         "title": "featplugins: add Fix Images Quality",
+         "title": "feat(plugins): add Fix Images Quality",
          "url": "https://github.com/Valenced/valenced-community-plugins/pull/53",
          "status": "open"
       },
       {
          "repo": "Valenced/valenced-community-plugins",
          "stars": 34,
-         "title": "fixplugins/read-all-notifications: correct long-press and drag targeting",
+         "title": "fix(plugins/read-all-notifications): correct long-press and drag targeting",
          "url": "https://github.com/Valenced/valenced-community-plugins/pull/49",
          "status": "merged",
          "merged_at": "2026-11-21"
@@ -23,7 +23,7 @@
       {
          "repo": "Valenced/valenced-community-plugins",
          "stars": 34,
-         "title": "featplugins: add Read All Notifications",
+         "title": "feat(plugins): add Read All Notifications",
          "url": "https://github.com/Valenced/valenced-community-plugins/pull/43",
          "status": "merged",
          "merged_at": "2026-11-03"
@@ -31,7 +31,7 @@
       {
          "repo": "Valenced/valenced-community-plugins",
          "stars": 34,
-         "title": "fixplugins/read-all-notifications: render button under favourites or DMs",
+         "title": "fix(plugins/read-all-notifications): render button under favourites or DMs",
          "url": "https://github.com/Valenced/valenced-community-plugins/pull/65",
          "status": "merged",
          "merged_at": "2026-12-03"
@@ -44,7 +44,212 @@
          "status": "open"
       }
    ],
-   "community_discussions": [],
+   "community_discussions": [
+      {
+         "repo": "community/community",
+         "title": "I built BayesCI a Bayesian GitHub Action for debugging failed C/C++ builds. Looking for feedback",
+         "url": "https://github.com/orgs/community/discussions/211248",
+         "status": "accepted"
+      },
+      {
+         "repo": "community/community",
+         "title": "GitHub-hosted Ubuntu runner unexpectedly shuts down during npm install (exit 143, always() step skipped)",
+         "url": "https://github.com/orgs/community/discussions/211222",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Github action disabled after bug in CI tool",
+         "url": "https://github.com/orgs/community/discussions/211227",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Removed co-author commits 5+ days ago, extra contributor still shown on profile and repo card",
+         "url": "https://github.com/orgs/community/discussions/211219",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "GitHub Foundations voucher availability",
+         "url": "https://github.com/orgs/community/discussions/211230",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Pair Extraordinaire achievement not awarded despite merged co-authored PRs",
+         "url": "https://github.com/orgs/community/discussions/211226",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "GitHub Actions artifact storage quota exhausted despite cleanup - Boxfile-Web-Services",
+         "url": "https://github.com/orgs/community/discussions/211242",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Best Practices for Organizing GitHub Actions Workflows in Growing Projects",
+         "url": "https://github.com/orgs/community/discussions/211237",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "GitHub Pages custom domain mrxpanel.com stuck on DNS Check in Progress; www serves wrong TLS certificate",
+         "url": "https://github.com/orgs/community/discussions/211218",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "GitHub Pages: correct DNS but NotServedByPagesError and certificate stuck",
+         "url": "https://github.com/orgs/community/discussions/211215",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "I’ve been blocked from discussions. Is there anyone who can help?",
+         "url": "https://github.com/orgs/community/discussions/211211",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Designing a query language where clauses read in execution order - what trade-offs have you hit?",
+         "url": "https://github.com/orgs/community/discussions/211197",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Resolved before posting: 41 stale Pillow Dependabot alerts after dependency graph updated to 13.0.0",
+         "url": "https://github.com/orgs/community/discussions/211181",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "GitHub Free: enforce a Dependabot-only security configuration on private repositories?",
+         "url": "https://github.com/orgs/community/discussions/211085",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "CodeQL changes for macOS 27, Xcode 27, and Swift 6.4",
+         "url": "https://github.com/orgs/community/discussions/210464",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Unauthorized access to sensitive fields",
+         "url": "https://github.com/orgs/community/discussions/211065",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Orange Cash",
+         "url": "https://github.com/orgs/community/discussions/211246",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Workflow queued with no jobs; cancel and force-cancel both return HTTP 409",
+         "url": "https://github.com/orgs/community/discussions/211243",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Can’t see long issue titles in full unless I rotate my phone to landscape",
+         "url": "https://github.com/orgs/community/discussions/211240",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Hello from India 👋",
+         "url": "https://github.com/orgs/community/discussions/211234",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Actions run remains queued with zero jobs; cancel, force-cancel and deletion fail",
+         "url": "https://github.com/orgs/community/discussions/211233",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "GitHub Education Application Problem",
+         "url": "https://github.com/orgs/community/discussions/211250",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "52 days and still no reply from GitHub Support #4723383",
+         "url": "https://github.com/orgs/community/discussions/211249",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Contribution graph double-counting commits after a history rewrite",
+         "url": "https://github.com/orgs/community/discussions/211377",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Cannot install GitHub Apps on organization: \"Installations and requests are disabled for this account\" (Owners also grayed out)",
+         "url": "https://github.com/orgs/community/discussions/211372",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Purge the Git LFS object",
+         "url": "https://github.com/orgs/community/discussions/211371",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Pair Extraordinaire achievement not awarded despite valid co-authored PRs",
+         "url": "https://github.com/orgs/community/discussions/211366",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Trouble with Student Codespaces",
+         "url": "https://github.com/orgs/community/discussions/211613",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Request a free GitHub Actions concurrency increase for cyzrqh",
+         "url": "https://github.com/orgs/community/discussions/211591",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Clarification on GitHub Terms for Public Release Assets and Third-Party Data Use",
+         "url": "https://github.com/orgs/community/discussions/214016",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Improve \"AI resources\" in global search",
+         "url": "https://github.com/orgs/community/discussions/214015",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Discount request could not be created. %{details} on Faculty application (Jönköping University)",
+         "url": "https://github.com/orgs/community/discussions/214013",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Default Codespaces token permissions for atomic GraphQL commits",
+         "url": "https://github.com/orgs/community/discussions/214019",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "GitHub Actions jobs blocked by account usage cap despite available budget",
+         "url": "https://github.com/orgs/community/discussions/214020",
+         "status": "helpful"
+      }
+   ],
    "demos": {
       "13": {
          "slider_label": "Details to follow.",
