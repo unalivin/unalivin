@@ -38,8 +38,7 @@
          "highlights": "Highlights",
          "impact": "Impact",
          "delivery": "Delivery & credentials",
-         "open_source": "Open source",
-         "competitive": "Competitive programming"
+         "open_source": "Open source"
       },
       "tiles": {
          "clients_served": {
@@ -88,22 +87,6 @@
          "answers": {
             "label": "Community answers",
             "note": "{accepted} accepted, {helpful} marked helpful"
-         },
-         "leetcode_rating": {
-            "label": "LeetCode rating",
-            "note": "{badge} badge, top {top} of contestants"
-         },
-         "problems_solved": {
-            "label": "Problems solved",
-            "note": "{leetcode} LeetCode"
-         },
-         "contests": {
-            "label": "Contests played",
-            "note": "Best finish: rank {rank}"
-         },
-         "hard_solved": {
-            "label": "Hard problems solved",
-            "note": "The hardest LeetCode tier"
          }
       },
       "platforms": {
@@ -131,31 +114,19 @@
                "contributions_one": "{count} contribution",
                "contributions_many": "{count} contributions"
             }
-         },
-         "leetcode": {
-            "label": "LeetCode",
-            "profile_label": "LeetCode profile {username}",
-            "top": "top {top}",
-            "best_rating": "Peak rating",
-            "problems_solved": "Solved",
-            "contests": "Contests",
-            "rating_peak": "PEAK {rating}",
-            "activity_peak": "PEAK {count} / WEEK",
-            "activity_total": "{total} submissions",
-            "activity_summary": "{total} submissions in the last year, busiest week {peak}.",
-            "rating_contests": "{count} contests",
-            "rating_summary": "Contest rating from {first} in {first_year} to {last} in {last_year} over {count} contests, peak {peak}.",
-            "difficulty": "Solved by difficulty",
-            "easy": "Easy",
-            "medium": "Medium",
-            "hard": "Hard"
          }
       }
    },
    "languages": [
-      { "name": "Greek" },
-      { "name": "English" },
-      { "name": "German" }
+      {
+         "name": "Greek"
+      },
+      {
+         "name": "English"
+      },
+      {
+         "name": "German"
+      }
    ],
    "social_profiles": [
       {
@@ -175,22 +146,10 @@
          "name": "Instagram",
          "link": "https://instagram.com/unalivinx",
          "icon": "FiInstagram"
-      },
-      {
-         "id": 4,
-         "name": "LeetCode",
-         "link": "https://leetcode.com/u/unalivin/",
-         "icon": "SiLeetcode"
       }
    ],
    "site": {
-      "tech_stack": [
-         "React 19",
-         "Vite 8",
-         "Tailwind v4",
-         "Motion",
-         "Lenis"
-      ],
+      "tech_stack": ["React 19", "Vite 8", "Tailwind v4", "Motion", "Lenis"],
       "resume_url": ""
    }
 }

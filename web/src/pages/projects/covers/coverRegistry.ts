@@ -94,7 +94,6 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    34: { Scene: GateScene, variant: "git" },
    42: { Scene: AutomationScene, variant: "badge" },
    53: { Scene: AutomationScene, variant: "card-github" },
-   54: { Scene: AutomationScene, variant: "card-leetcode" },
    55: { Scene: AutomationScene, variant: "card-oss" },
    56: { Scene: AutomationScene, variant: "kit" },
 };

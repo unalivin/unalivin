@@ -5,18 +5,11 @@ import { getSectionCopy } from "@data/sections";
 import { staggerContainer, fadeInUp } from "@utils/animations";
 import { LAVENDER_LIGHT } from "@/constants/theme";
 import GitHubCard from "./GitHubCard";
-import LeetCodeCard from "./LeetCodeCard";
 
-const AREAS = '"github" "leetcode"';
+const AREAS = '"github"';
 
 const CodingProfiles = ({ githubUsername }: { githubUsername: string }) => {
    const stats = getCodingPlatformStats();
-   const lc = stats.leetcode;
-   const hasLeetCode =
-      !!lc &&
-      (Number(lc.problems_solved) > 0 ||
-         Number(lc.contests) > 0 ||
-         !!lc.best_rating);
    return (
       <div style={{ marginTop: 48 }}>
          <motion.div className="subsection-heading" variants={fadeInUp}>
@@ -38,7 +31,6 @@ const CodingProfiles = ({ githubUsername }: { githubUsername: string }) => {
             }}
          >
             <GitHubCard username={githubUsername} stats={stats.github} />
-            {hasLeetCode && <LeetCodeCard stats={stats.leetcode} />}
          </motion.div>
       </div>
    );

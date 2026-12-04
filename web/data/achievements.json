@@ -3,28 +3,6 @@
    "learning_badges": [],
    "achievements": [],
    "coding_platform_stats": {
-      "leetcode": {
-         "username": "unalivinx",
-         "url": "https://leetcode.com/u/unalivinx/",
-         "problems_solved": "25",
-         "hard_solved": "8",
-         "contests": "0",
-         "best_rating": "",
-         "best_contest_rank": "",
-         "badge": "",
-         "top_percentage": "",
-         "solved_by_difficulty": {
-            "easy": 4,
-            "medium": 13,
-            "hard": 8
-         },
-         "rating_history": [],
-         "submission_weeks": [
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            14, 3, 0, 0, 10, 0
-         ]
-      },
       "github": {
          "username": "unalivin",
          "url": "https://github.com/unalivin",

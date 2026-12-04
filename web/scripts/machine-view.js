@@ -117,7 +117,7 @@ function projectLine(project, { long }) {
 function contactLines({ personal, contact }) {
    return [
       contact.email && `- Email: ${contact.email}`,
-      ...["GitHub", "X", "Instagram", "LeetCode"].map((name) => {
+      ...["GitHub", "X", "Instagram"].map((name) => {
          const url = socialLink(personal, name);
          return url && `- ${name}: ${url}`;
       }),
@@ -458,7 +458,6 @@ function buildVcard() {
          "X-SOCIALPROFILE;TYPE=github:https://github.com/unalivin",
          "X-SOCIALPROFILE;TYPE=x:https://x.com/unalivinx",
          "X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/unalivinx",
-         "X-SOCIALPROFILE;TYPE=leetcode:https://leetcode.com/u/unalivin/",
          "END:VCARD",
       ]
          .map(fold)

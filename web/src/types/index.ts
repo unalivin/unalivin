@@ -37,18 +37,6 @@ export interface Achievement {
 export interface CodingPlatformStat {
    username: string;
    url: string;
-   problems_solved?: string;
-   hard_solved?: string;
-   contests?: string;
-   best_rating?: string;
-   best_contest_rank?: string;
-   badge?: string;
-   top_percentage?: string;
-   problem_solving?: string;
-   cpp?: string;
-   solved_by_difficulty?: { easy: number; medium: number; hard: number };
-   rating_history?: [string, number][];
-   submission_weeks?: number[];
    contributions?: number;
    pull_requests?: number;
    longest_streak?: number;
@@ -166,7 +154,7 @@ export interface Highlight {
    value: string;
    label: string;
    note?: string;
-   derived_from?: "aws_samples" | "tfc_ambassador" | "leetcode_peak";
+   derived_from?: "aws_samples" | "tfc_ambassador";
 }
 
 export interface ImpactStats {
@@ -175,12 +163,7 @@ export interface ImpactStats {
    years_at_aws: string;
 }
 
-type StatsGroupKey =
-   | "highlights"
-   | "impact"
-   | "delivery"
-   | "open_source"
-   | "competitive";
+type StatsGroupKey = "highlights" | "impact" | "delivery" | "open_source";
 
 export type StatsTileKey =
    | "clients_served"
@@ -194,11 +177,7 @@ export type StatsTileKey =
    | "merged_prs"
    | "stars"
    | "repos"
-   | "answers"
-   | "leetcode_rating"
-   | "problems_solved"
-   | "contests"
-   | "hard_solved";
+   | "answers";
 
 interface StatTileCopy {
    label: string;
@@ -240,28 +219,9 @@ interface GitHubCardCopy extends PlatformCopy {
    calendar: CalendarCopy;
 }
 
-interface LeetCodeCardCopy extends PlatformCopy {
-   profile_label: string;
-   top: string;
-   best_rating: string;
-   problems_solved: string;
-   contests: string;
-   rating_peak: string;
-   activity_peak: string;
-   activity_total: string;
-   activity_summary: string;
-   rating_contests: string;
-   rating_summary: string;
-   difficulty: string;
-   easy: string;
-   medium: string;
-   hard: string;
-}
-
 interface PlatformsCopy {
    link_label: string;
    github: GitHubCardCopy;
-   leetcode: LeetCodeCardCopy;
 }
 
 export interface StatsCopy {
@@ -275,11 +235,7 @@ export interface StatsCopy {
 export type ProjectStatus = "active" | "beta" | "complete";
 
 export type ProjectFilter =
-   | "All"
-   | "Featured"
-   | "Community"
-   | "Collab"
-   | "Others";
+   "All" | "Featured" | "Community" | "Collab" | "Others";
 
 export interface Project {
    id: number;
@@ -384,13 +340,7 @@ export interface ProjectDemosCopy {
 }
 
 export type NewsType =
-   | "launch"
-   | "oss"
-   | "community"
-   | "cert"
-   | "award"
-   | "work"
-   | "education";
+   "launch" | "oss" | "community" | "cert" | "award" | "work" | "education";
 
 export interface NewsItem {
    date: string;

@@ -329,13 +329,7 @@ if (requireRecord(personal, "data/personal.json")) {
    }
 }
 
-const STATS_GROUPS = [
-   "highlights",
-   "impact",
-   "delivery",
-   "open_source",
-   "competitive",
-];
+const STATS_GROUPS = ["highlights", "impact", "delivery", "open_source"];
 const STATS_TILE_PLACEHOLDERS = {
    clients_served: [],
    years_at_aws: [],
@@ -349,10 +343,6 @@ const STATS_TILE_PLACEHOLDERS = {
    stars: [],
    repos: ["big"],
    answers: ["accepted", "helpful"],
-   leetcode_rating: ["badge", "top"],
-   problems_solved: ["leetcode", "gfg"],
-   contests: ["rank"],
-   hard_solved: [],
 };
 const MERGED_PRS_NOTES = ["note_coauthored_one", "note_coauthored_many"];
 
@@ -399,28 +389,6 @@ const PLATFORM_COPY = {
          contributions_one: ["count"],
          contributions_many: ["count"],
       },
-   },
-   leetcode: {
-      label: [],
-      profile_label: ["username"],
-      top: ["top"],
-      best_rating: [],
-      problems_solved: [],
-      contests: [],
-      rating_peak: ["rating"],
-      rating_contests: ["count"],
-      rating_summary: [
-         "first",
-         "first_year",
-         "last",
-         "last_year",
-         "count",
-         "peak",
-      ],
-      difficulty: [],
-      easy: [],
-      medium: [],
-      hard: [],
    },
 };
 
@@ -1240,8 +1208,6 @@ const HIGHLIGHT_COUNTS = {
          .find(Boolean);
       return count ? `${count}x` : "(no Nx TFC Ambassador entry)";
    },
-   leetcode_peak: () =>
-      String(achievements?.coding_platform_stats?.leetcode?.best_rating ?? ""),
 };
 
 const checkHighlight = (item, path) => {
@@ -1268,55 +1234,6 @@ if (personal && requireArray(personal.highlights, "personal.highlights")) {
 }
 
 const isCount = (value) => Number.isInteger(value) && value >= 0;
-
-const checkSolvedSplit = (solved, path) => {
-   if (solved === undefined || !requireRecord(solved, path)) return;
-   for (const level of ["easy", "medium", "hard"]) {
-      if (!isCount(solved[level])) fail(`${path}.${level}`, "must be a count");
-   }
-};
-
-const isRatingPair = (pair) =>
-   Array.isArray(pair) &&
-   pair.length === 2 &&
-   /^\d{4}-\d{2}-\d{2}$/.test(String(pair[0])) &&
-   isCount(pair[1]);
-
-const checkRatingHistory = (stats, path) => {
-   const history = stats.rating_history;
-   if (
-      history === undefined ||
-      !requireArray(history, `${path}.rating_history`)
-   ) {
-      return;
-   }
-   if (!history.every(isRatingPair)) {
-      fail(`${path}.rating_history`, "must hold [YYYY-MM-DD, rating] pairs");
-      return;
-   }
-   if (history.some(([date], i) => i > 0 && date < history[i - 1][0])) {
-      fail(`${path}.rating_history`, "must be sorted oldest first");
-   }
-   const peak = Math.max(...history.map(([, rating]) => rating));
-   if (history.length > 0 && String(peak) !== stats.best_rating) {
-      fail(`${path}.best_rating`, `must equal the history peak ${peak}`);
-   }
-};
-
-const checkSubmissionWeeks = (stats, path) => {
-   const weeks = stats.submission_weeks;
-   if (weeks === undefined) return;
-   if (!requireArray(weeks, `${path}.submission_weeks`)) return;
-   if (!weeks.every(isCount)) {
-      fail(`${path}.submission_weeks`, "must hold counts, one per week");
-   }
-};
-
-const checkLeetcodeSeries = (stats, path) => {
-   checkSubmissionWeeks(stats, path);
-   checkSolvedSplit(stats.solved_by_difficulty, `${path}.solved_by_difficulty`);
-   checkRatingHistory(stats, path);
-};
 
 const checkGithubStats = (stats, path) => {
    if (stats.fetched === undefined) return;
@@ -1413,13 +1330,7 @@ if (requireRecord(achievements, "achievements")) {
             );
          }
       }
-      const { leetcode, github } = achievements.coding_platform_stats;
-      if (isRecord(leetcode)) {
-         checkLeetcodeSeries(
-            leetcode,
-            "achievements.coding_platform_stats.leetcode",
-         );
-      }
+      const { github } = achievements.coding_platform_stats;
       if (isRecord(github)) {
          checkGithubStats(github, "achievements.coding_platform_stats.github");
       }

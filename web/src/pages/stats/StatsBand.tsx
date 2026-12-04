@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { motion } from "motion/react";
 import { getCodingPlatformStats } from "@data/achievements";
-import { getStatsCopy } from "@data/personal";
 import { getSkills } from "@data/skills";
 import {
    staggerContainer,
@@ -13,16 +12,7 @@ import AnimatedCounter from "@components/ui/AnimatedCounter";
 import useBreakpoint from "@hooks/useBreakpoint";
 import StatFigure from "./StatFigure";
 import { CAPTION_STYLE } from "./statsTokens";
-import {
-   heat,
-   nodes,
-   rail,
-   ruler,
-   split,
-   tiers,
-   waffle,
-   type Figure,
-} from "./tileFigures";
+import { nodes, rail, type Figure } from "./tileFigures";
 
 interface Stat {
    value: string;
@@ -61,7 +51,7 @@ const StatTile = ({
          gap: 6,
          padding: isMobile ? "16px 14px" : "20px 18px",
          borderRadius: 16,
-         border: "1px solid rgb(var(--ch-white) / 0.06)",
+         border: "1px solid transparent",
          background: "var(--color-bg-card)",
          minWidth: 0,
       }}
@@ -115,10 +105,9 @@ const StatGroup = ({
 
 const StatsBand = () => {
    const { isMobile } = useBreakpoint();
-   const { headings } = getStatsCopy();
 
    const groups = useMemo(() => {
-      const { github, leetcode } = getCodingPlatformStats();
+      const { github } = getCodingPlatformStats();
 
       const activity: Stat[] = [];
       const addActivity = (
@@ -147,56 +136,10 @@ const StatsBand = () => {
       addActivity(streak, "Longest streak", nodes(streak), "Days on GitHub");
       addActivity(languages, "Languages", nodes(languages), "Used in my work");
 
-      const competitive: Stat[] = [];
-      const solved = leetcode?.solved_by_difficulty;
-      const split3 = solved ? [solved.easy, solved.medium, solved.hard] : [];
-      const ratings = (leetcode?.rating_history ?? []).map(
-         ([, rating]) => rating,
+      return [{ heading: "Activity", stats: activity }].filter(
+         (group) => group.stats.length > 0,
       );
-      const contests = toCount(leetcode?.contests);
-      const addCompetitive = (
-         value: number,
-         label: string,
-         figure: Figure | undefined,
-         note?: string,
-      ) => {
-         if (value > 0)
-            competitive.push({ value: String(value), label, note, figure });
-      };
-      addCompetitive(
-         toCount(leetcode?.problems_solved),
-         "Problems solved",
-         tiers(split3),
-         "LeetCode",
-      );
-      addCompetitive(
-         toCount(leetcode?.hard_solved),
-         "Hard problems solved",
-         tiers(split3),
-         "The hardest LeetCode tier",
-      );
-      addCompetitive(
-         contests,
-         "Contests played",
-         waffle(
-            ratings.length === contests ? heat(ratings) : split(contests, 0),
-         ),
-         leetcode?.best_contest_rank
-            ? `Best finish: rank ${leetcode.best_contest_rank}`
-            : undefined,
-      );
-      addCompetitive(
-         toCount(leetcode?.best_rating),
-         "LeetCode rating",
-         ruler(Number.parseFloat(leetcode?.top_percentage ?? "")),
-         leetcode?.badge,
-      );
-
-      return [
-         { heading: "Activity", stats: activity },
-         { heading: headings.competitive, stats: competitive },
-      ].filter((group) => group.stats.length > 0);
-   }, [headings.competitive]);
+   }, []);
 
    if (groups.length === 0) return null;
 

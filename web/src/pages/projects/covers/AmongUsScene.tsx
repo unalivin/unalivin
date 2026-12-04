@@ -260,9 +260,6 @@ const AmongUsScene = ({ tint }: Readonly<{ tint: string }>) => (
       {BATCHES.map((loop, i) => (
          <Packet key={BATCH_MID[i]} color={tint} loop={loop} />
       ))}
-      <Label at={[32, 26]} color={W55}>
-         LEETCODERS
-      </Label>
       <Label at={[GQL[0], 102]} color={W55} centered>
          GRAPHQL
       </Label>

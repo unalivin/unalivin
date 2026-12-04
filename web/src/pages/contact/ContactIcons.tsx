@@ -1,5 +1,4 @@
 import { FaGithub, FaXTwitter } from "react-icons/fa6";
-import { SiLeetcode } from "react-icons/si";
 
 export interface IconStyleProps {
    style?: React.CSSProperties;
@@ -23,8 +22,4 @@ export const GitHubIcon = ({ style }: IconStyleProps) => (
 
 export const XIcon = ({ style }: IconStyleProps) => (
    <FaXTwitter style={style} aria-hidden="true" focusable="false" />
-);
-
-export const LeetCodeIcon = ({ style }: IconStyleProps) => (
-   <SiLeetcode style={style} aria-hidden="true" focusable="false" />
 );

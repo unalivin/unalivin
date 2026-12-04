@@ -180,6 +180,6 @@ mod tests {
 }
 ```
 
-[Email](mailto:unalivin@proton.me) · [GitHub](https://github.com/unalivin) · [X](https://x.com/unalivinx) · [Instagram](https://instagram.com/unalivinx) · [LeetCode](https://leetcode.com/u/unalivin/)
+[Email](mailto:unalivin@proton.me) · [GitHub](https://github.com/unalivin) · [X](https://x.com/unalivinx) · [Instagram](https://instagram.com/unalivinx)
 
 More at [unalivin.pages.dev](https://unalivin.pages.dev).

@@ -3,7 +3,6 @@ import { BASE_GRADIENT } from "./kit/sceneTokens";
 import CarouselPipeline from "./automation/CarouselPipeline";
 import BadgePipeline from "./automation/BadgePipeline";
 import GithubCardPipeline from "./automation/GithubCardPipeline";
-import LeetcodeCardPipeline from "./automation/LeetcodeCardPipeline";
 import OssCardPipeline from "./automation/OssCardPipeline";
 import KitPipeline from "./automation/KitPipeline";
 
@@ -13,12 +12,7 @@ interface CoverSceneProps {
 }
 
 type AutomationVariant =
-   | "instagram"
-   | "badge"
-   | "card-github"
-   | "card-leetcode"
-   | "card-oss"
-   | "kit";
+   "instagram" | "badge" | "card-github" | "card-oss" | "kit";
 
 interface VariantSpec {
    Pipeline: (props: PipelineProps) => React.JSX.Element;
@@ -29,7 +23,6 @@ const VARIANTS = {
    instagram: { Pipeline: CarouselPipeline, focus: "74% 44%" },
    badge: { Pipeline: BadgePipeline, focus: "72% 44%" },
    "card-github": { Pipeline: GithubCardPipeline, focus: "60% 45%" },
-   "card-leetcode": { Pipeline: LeetcodeCardPipeline, focus: "56% 44%" },
    "card-oss": { Pipeline: OssCardPipeline, focus: "62% 42%" },
    kit: { Pipeline: KitPipeline, focus: "70% 44%" },
 } satisfies Record<AutomationVariant, VariantSpec>;
