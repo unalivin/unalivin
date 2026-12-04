@@ -4,7 +4,7 @@ import { getName, getResumeUrl, getSocialProfiles } from "@data/personal";
 import { getUiCopy, newTabLabel } from "@data/ui";
 import { fillTemplate } from "@utils/fillTemplate";
 import { staggerItem } from "@utils/animations";
-import { EASING, GLASS_BORDER, TEXT_PRIMARY } from "@/constants/theme";
+import { EASING, TEXT_PRIMARY } from "@/constants/theme";
 import { CONTENT_SECTIONS, type ContentSectionId } from "@/constants/sections";
 import useBreakpoint from "@hooks/useBreakpoint";
 import useMotionPreference from "@hooks/useMotionPreference";
@@ -44,7 +44,7 @@ const columnHeading: React.CSSProperties = {
    fontWeight: 700,
    letterSpacing: "0.15em",
    textTransform: "uppercase",
-   color: "#fbe3ae",
+   color: "#f5f2ec",
    marginBottom: 12,
 };
 
@@ -104,7 +104,7 @@ const FooterContent = () => {
                      width: 48,
                      height: 48,
                      borderRadius: 12,
-                     border: `1px solid ${GLASS_BORDER}`,
+                     border: "1px solid transparent",
                      cursor: "pointer",
                      display: "flex",
                      alignItems: "center",

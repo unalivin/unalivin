@@ -43,7 +43,7 @@ const Panel = ({ panel: { tag, routes }, isAfter }: PanelProps) => {
                style={{
                   padding: "2px 8px",
                   borderRadius: 999,
-                  border: "1px solid rgba(255,255,255,0.12)",
+                  border: "1px solid transparent",
                   background: "rgba(255,255,255,0.04)",
                   color: TEXT_PRIMARY,
                   fontFamily: MONO_FONT,
@@ -83,7 +83,7 @@ const Panel = ({ panel: { tag, routes }, isAfter }: PanelProps) => {
                      style={{
                         padding: "6px 8px",
                         borderRadius: 8,
-                        border: "1px solid rgba(255,255,255,0.08)",
+                        border: "1px solid transparent",
                         background: "rgba(255,255,255,0.03)",
                         fontFamily: MONO_FONT,
                         fontSize: 11,
@@ -107,7 +107,7 @@ const Panel = ({ panel: { tag, routes }, isAfter }: PanelProps) => {
                         gap: 6,
                         padding: "6px 8px",
                         borderRadius: 8,
-                        border: `1px solid color-mix(in srgb, ${ENV_COLOR[r.env]} 45%, transparent)`,
+                        border: "1px solid transparent",
                         background: `color-mix(in srgb, ${ENV_COLOR[r.env]} 12%, transparent)`,
                         fontSize: 12,
                         color: TEXT_PRIMARY,

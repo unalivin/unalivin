@@ -50,7 +50,7 @@ const ModalHeaderShell = ({
                right: 0,
                padding: 8,
                background: "rgb(var(--ch-white) / 0.06)",
-               border: "1px solid rgb(var(--ch-white) / 0.1)",
+               border: "1px solid transparent",
                borderRadius: 10,
                cursor: "pointer",
                color: TEXT_SECONDARY,

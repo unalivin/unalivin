@@ -151,7 +151,7 @@ const ModalShell = ({
                         flexDirection: "column",
                      }),
                      borderRadius: 20,
-                     border: "1px solid rgba(255,255,255,0.1)",
+                     border: "1px solid transparent",
                      background: BG_CARD,
                      boxShadow: "0 30px 80px rgba(0,0,0,0.6)",
                      y: sheetY,

@@ -71,7 +71,7 @@ const CHIP_STYLE: CSSProperties = {
    fontFamily: MONO_FONT,
    fontWeight: 500,
    cursor: "pointer",
-   border: "1px solid rgb(var(--ch-white) / 0.06)",
+   border: "1px solid transparent",
    background: "rgb(var(--ch-white) / 0.03)",
    transition: "color 0.2s ease",
 };

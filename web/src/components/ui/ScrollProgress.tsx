@@ -16,7 +16,7 @@ const ScrollProgress = () => {
             left: 0,
             right: 0,
             height: 3,
-            background: "#f6c56b",
+            background: "#e4dfd6",
             transformOrigin: "0%",
             scaleX,
             zIndex: 100,

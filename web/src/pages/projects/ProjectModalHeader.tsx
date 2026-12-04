@@ -154,7 +154,7 @@ const ProjectModalHeader = ({
                   padding: "2px 8px",
                   borderRadius: 6,
                   background: `${colors.bgAlpha}0.1)`,
-                  border: `1px solid ${colors.borderAlpha}0.2)`,
+                  border: "1px solid transparent",
                }}
             >
                {filterLabel(project.category)}

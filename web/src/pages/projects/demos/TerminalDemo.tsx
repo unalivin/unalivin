@@ -93,7 +93,7 @@ const TerminalDemo = ({ accent, isMobile }: ProjectDemoProps) => {
          ref={frameRef}
          style={{
             borderRadius: 14,
-            border: "1px solid rgba(255,255,255,0.08)",
+            border: "1px solid transparent",
             background: "#000000",
             overflow: "hidden",
          }}

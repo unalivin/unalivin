@@ -61,7 +61,7 @@ const ModalProjectCard = ({
          padding: row ? 0 : CARD_PAD,
          borderRadius: 12,
          background: "rgb(var(--ch-white) / 0.02)",
-         border: "1px solid rgb(var(--ch-white) / 0.05)",
+         border: "1px solid transparent",
       }}
    >
       {project.scene && (

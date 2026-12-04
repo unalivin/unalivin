@@ -12,7 +12,7 @@ const TILE: CSSProperties = {
    height: LOGO_TILE,
    borderRadius: 12,
    background: "rgb(var(--ch-white) / 0.04)",
-   border: "1px solid rgb(var(--ch-white) / 0.08)",
+   border: "1px solid transparent",
    display: "flex",
    alignItems: "center",
    justifyContent: "center",

@@ -1,14 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
-import {
-   EASING,
-   GLASS_BORDER,
-   TEXT_PRIMARY,
-   TEXT_SECONDARY,
-} from "@/constants/theme";
+import { EASING, TEXT_PRIMARY, TEXT_SECONDARY } from "@/constants/theme";
 import { getUiCopy } from "@data/copyShell";
-import useLiquidGlass from "@hooks/useLiquidGlass";
 
 interface MoreSection {
    id: string;
@@ -31,8 +25,6 @@ const PANEL_HIDDEN = { opacity: 0, y: -6, scale: 0.97 };
 const PANEL_SHOWN = { opacity: 1, y: 0, scale: 1 };
 const CHEVRON_TRANSITION = { duration: 0.18, ease: EASING.brisk };
 
-const PANEL_GLASS_OPTIONS = { specular: 0.7 };
-
 const PANEL_STYLE: React.CSSProperties = {
    position: "absolute",
    top: "calc(100% + 8px)",
@@ -40,7 +32,7 @@ const PANEL_STYLE: React.CSSProperties = {
    width: 280,
    padding: 6,
    borderRadius: 14,
-   border: `1px solid ${GLASS_BORDER}`,
+   border: "1px solid transparent",
    transformOrigin: "top right",
    listStyle: "none",
    margin: 0,
@@ -60,7 +52,6 @@ const NavMoreMenu = ({
    const closeTimerRef = useRef<number | undefined>(undefined);
    const openedByHoverRef = useRef(false);
    const panelId = useId();
-   const panelGlassRef = useLiquidGlass<HTMLUListElement>(PANEL_GLASS_OPTIONS);
    const activeInMenu = sections.some(({ id }) => id === activeSection);
 
    const cancelClose = () => globalThis.clearTimeout(closeTimerRef.current);
@@ -157,7 +148,6 @@ const NavMoreMenu = ({
          <AnimatePresence>
             {open && (
                <motion.ul
-                  ref={panelGlassRef}
                   className="lg-pop"
                   id={panelId}
                   style={PANEL_STYLE}

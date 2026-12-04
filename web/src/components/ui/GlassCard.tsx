@@ -6,7 +6,6 @@ import {
    useTransform,
    type HTMLMotionProps,
 } from "motion/react";
-import useLiquidGlass from "@hooks/useLiquidGlass";
 import useMediaQuery from "@hooks/useMediaQuery";
 import useMotionPreference from "@hooks/useMotionPreference";
 
@@ -20,7 +19,6 @@ type GlassCardProps = GlassCardOwnProps &
 const MAX_TILT_DEG = 4;
 const TILT_SPRING = { stiffness: 200, damping: 25 };
 const HOVER_CAPABLE = "(hover: hover)";
-const GLASS_OPTIONS = { specular: 0.6 };
 
 const GlassCard = ({
    children,
@@ -31,7 +29,6 @@ const GlassCard = ({
    ...props
 }: GlassCardProps) => {
    const { reducedMotion } = useMotionPreference();
-   const glassRef = useLiquidGlass<HTMLDivElement>(GLASS_OPTIONS);
    const hoverCapable = useMediaQuery(HOVER_CAPABLE);
    const tiltEnabled = hoverCapable && !reducedMotion;
 
@@ -70,7 +67,6 @@ const GlassCard = ({
 
    return (
       <motion.div
-         ref={glassRef}
          className={`glass-card ${className}`}
          style={{ ...tiltStyle, ...style }}
          onPointerMove={handlePointerMove}

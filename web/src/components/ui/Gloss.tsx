@@ -146,7 +146,7 @@ const Gloss = ({ term, definition, children }: GlossProps) => {
                         padding: "10px 12px",
                         borderRadius: 10,
                         background: BG_CARD,
-                        border: "1px solid rgba(255, 255, 255, 0.1)",
+                        border: "1px solid transparent",
                         boxShadow: "0 12px 32px rgba(0, 0, 0, 0.45)",
                         pointerEvents: "none",
                      }}

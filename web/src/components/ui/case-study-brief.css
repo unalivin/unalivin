@@ -1,7 +1,7 @@
 .case-brief {
    display: grid;
    gap: 0;
-   border: 1px solid rgb(255 255 255 / 0.07);
+   border: 1px solid transparent;
    border-radius: 12px;
    background: rgb(255 255 255 / 0.02);
    overflow: hidden;

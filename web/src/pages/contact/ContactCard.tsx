@@ -67,7 +67,7 @@ const ContactCard = ({ option, isMobile }: ContactCardProps) => {
                height: 44,
                borderRadius: concentricRadius(16, 17, 12),
                background: colors.bg,
-               border: `1px solid ${colors.border}`,
+               border: "1px solid transparent",
                display: "flex",
                alignItems: "center",
                justifyContent: "center",

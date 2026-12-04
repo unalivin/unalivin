@@ -75,7 +75,7 @@ const DevAvatar = () => {
                         height: TILE_SIZE,
                         borderRadius: TILE_RADIUS,
                         background: CARD_FILL,
-                        border: `1px solid ${HAIRLINE}`,
+                        border: "1px solid transparent",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",

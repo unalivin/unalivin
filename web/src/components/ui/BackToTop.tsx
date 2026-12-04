@@ -1,36 +1,27 @@
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronUp } from "lucide-react";
 import useBreakpoint from "@hooks/useBreakpoint";
-import useLiquidGlass from "@hooks/useLiquidGlass";
 import useMotionPreference from "@hooks/useMotionPreference";
 import useScrolledPast from "@hooks/useScrolledPast";
 import useSectionNavigation from "@hooks/useSectionNavigation";
-import {
-   LAVENDER_LIGHT,
-   DURATION,
-   EASING,
-   GLASS_BORDER,
-} from "@/constants/theme";
+import { LAVENDER_LIGHT, DURATION, EASING } from "@/constants/theme";
 import { getUiCopy } from "@data/copyShell";
 
 const SCROLL_THRESHOLD_PX = 500;
-const GLASS_OPTIONS = { specular: 0.8 };
 
-const HOVER_LIFT = { y: -2, borderColor: "rgba(157, 184, 255, 0.3)" };
+const HOVER_LIFT = { y: -2 };
 
 const BackToTop = () => {
    const { isMobile } = useBreakpoint();
    const visible = useScrolledPast(SCROLL_THRESHOLD_PX);
    const { navigateToSection } = useSectionNavigation();
    const { reducedMotion } = useMotionPreference();
-   const glassRef = useLiquidGlass<HTMLButtonElement>(GLASS_OPTIONS);
    const lift = reducedMotion ? undefined : HOVER_LIFT;
 
    return (
       <AnimatePresence>
          {visible && (
             <motion.button
-               ref={glassRef}
                className="lg-chip"
                onClick={() => navigateToSection("hero")}
                initial={{ opacity: 0, scale: 0.8, y: 20 }}
@@ -48,7 +39,7 @@ const BackToTop = () => {
                   width: 44,
                   height: 44,
                   borderRadius: 12,
-                  border: `1px solid ${GLASS_BORDER}`,
+                  border: "1px solid transparent",
                   color: LAVENDER_LIGHT,
                   cursor: "pointer",
                   display: "flex",

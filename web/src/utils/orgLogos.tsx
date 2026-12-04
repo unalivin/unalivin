@@ -20,7 +20,7 @@ export const getOrgLogo = (
    maxWidth = Infinity,
 ): ReactNode => {
    if (name.includes("Amazon Web Services") || name.startsWith("AWS")) {
-      return <FaAws size={size} color="#f6c56b" aria-hidden="true" />;
+      return <FaAws size={size} color="#e4dfd6" aria-hidden="true" />;
    }
    const imageKey = Object.keys(LOGO_IMAGES).find(
       (k) =>

@@ -19,7 +19,7 @@ const TechTag = ({
          borderRadius: 6,
          background: `${accent}10`,
          color: accent,
-         border: `1px solid ${accent}20`,
+         border: "1px solid transparent",
       }}
    >
       {label}

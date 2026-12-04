@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { normalizePath } from "vite";
 import { slicePersonal, sliceSections, sliceUi } from "./copyShellSlices.ts";
 
-
 const MODULE_ID = "virtual:copy-shell";
 const RESOLVED_ID = `\0${MODULE_ID}`;
 const SLICES = {

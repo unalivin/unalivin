@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { EASING } from "@/constants/theme";
-import { CARD_FILL, HAIRLINE } from "@components/ui/devAvatarData";
+import { CARD_FILL } from "@components/ui/devAvatarData";
 import {
    DRIFT,
    DRIFT_EASE,
@@ -47,7 +47,7 @@ const StackTile = ({
                height: size.tile,
                borderRadius: size.radius,
                background: CARD_FILL,
-               border: `1px solid ${HAIRLINE}`,
+               border: "1px solid transparent",
                display: "flex",
                alignItems: "center",
                justifyContent: "center",

@@ -1,13 +1,13 @@
-export const LAVENDER = "#f6c56b";
-export const LAVENDER_LIGHT = "#f6c56b";
-export const LAVENDER_SOFT = "#f6c56b";
-export const LAVENDER_PALE = "#fff1d0";
-export const BLUE_LIGHT = "#f6c56b";
-export const SKY = "#f6c56b";
-export const GREEN = "#2fd58a";
-export const AMBER = "#e6a23c";
-export const ORANGE = "#f6c56b";
-export const RED = "#f6c56b";
+export const LAVENDER = "#e4dfd6";
+export const LAVENDER_LIGHT = "#e4dfd6";
+export const LAVENDER_SOFT = "#e4dfd6";
+export const LAVENDER_PALE = "#faf8f4";
+export const BLUE_LIGHT = "#e4dfd6";
+export const SKY = "#e4dfd6";
+export const GREEN = "#a8b8a9";
+export const AMBER = "#b8b2a7";
+export const ORANGE = "#e4dfd6";
+export const RED = "#d98a8f";
 
 export const MEDAL_GOLD = "#fbbf24";
 export const MEDAL_SILVER = "#94a3b8";

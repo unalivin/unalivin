@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { ReactLenis } from "lenis/react";
 import "@utils/chunkReload";
 import "@utils/sceneClock";
@@ -21,6 +21,7 @@ import useLenisOnDemand from "@hooks/useLenisOnDemand";
 import { CONTENT_SECTIONS } from "@/constants/sections";
 import { MEDIA_QUERIES } from "@/constants/theme";
 import { getUiCopy } from "@data/copyShell";
+import { startLiquidGlass } from "@utils/liquidGlass";
 
 const LENIS_OPTIONS = {
    lerp: 0.1,
@@ -40,7 +41,7 @@ const OMIT_BACKDROP = <></>;
 
 const Footer = lazy(() => import("@components/layout/Footer/Footer"));
 const FOOTER_PLACEHOLDER = (
-   <div aria-hidden="true" className="footer-fade" style={{ minHeight: 480 }} />
+   <div aria-hidden="true" style={{ minHeight: 480 }} />
 );
 
 const About = lazy(() => import("@pages/about/About"));
@@ -80,6 +81,7 @@ const SmoothScroll = ({ children }: { children: ReactNode }) => {
 
 const AppContent = () => {
    const wide = useMediaQuery(MEDIA_QUERIES.wide);
+   useEffect(() => startLiquidGlass(), []);
    return (
       <SmoothScroll>
          <SectionNavigationProvider>

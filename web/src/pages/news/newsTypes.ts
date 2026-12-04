@@ -30,9 +30,9 @@ export const NEWS_TYPES: Record<NewsType, NewsTypeMeta> = {
    launch: { ...TYPE_COPY.launch, icon: Rocket, tone: LAVENDER_LIGHT },
    oss: { ...TYPE_COPY.oss, icon: GitMerge, tone: LAVENDER_SOFT },
    award: { ...TYPE_COPY.award, icon: Trophy, tone: LAVENDER_PALE },
-   community: { ...TYPE_COPY.community, icon: MessagesSquare, tone: "#7a9dff" },
-   cert: { ...TYPE_COPY.cert, icon: BadgeCheck, tone: "#9d4dff" },
-   education: { ...TYPE_COPY.education, icon: GraduationCap, tone: "#ffd98c" },
+   community: { ...TYPE_COPY.community, icon: MessagesSquare, tone: "#cfc9bd" },
+   cert: { ...TYPE_COPY.cert, icon: BadgeCheck, tone: "#a9a49a" },
+   education: { ...TYPE_COPY.education, icon: GraduationCap, tone: "#f0ece4" },
    work: { ...TYPE_COPY.work, icon: Briefcase, tone: LAVENDER },
 };
 

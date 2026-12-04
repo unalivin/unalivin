@@ -3,7 +3,6 @@ import React, { type ReactNode, type ErrorInfo } from "react";
 import {
    BG_PRIMARY,
    LAVENDER_LIGHT,
-   GLASS_BORDER,
    TEXT_PRIMARY,
    TEXT_SECONDARY,
 } from "@/constants/theme";
@@ -24,7 +23,7 @@ const CONTAINER_STYLE: React.CSSProperties = {
    padding: "24px",
    textAlign: "center",
    background: "var(--color-bg-card)",
-   border: `1px solid ${GLASS_BORDER}`,
+   border: "1px solid transparent",
    borderRadius: 12,
    margin: "20px",
    color: TEXT_PRIMARY,

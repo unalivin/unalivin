@@ -6,7 +6,7 @@ import useMotionPreference from "@hooks/useMotionPreference";
 import GlossText from "@components/ui/GlossText";
 import { DURATION, EASING, TEXT_SECONDARY } from "@/constants/theme";
 
-const GOLD = "#f6c56b";
+const GOLD = "#e4dfd6";
 const HIGHLIGHT_ICONS: { Icon: LucideIcon; color: string }[] = [
    { Icon: Briefcase, color: GOLD },
    { Icon: Code, color: GOLD },
@@ -57,7 +57,7 @@ const HighlightCard = ({ text, index, isMobile }: HighlightCardProps) => {
             padding: isMobile ? "12px 14px" : "14px 16px",
             borderRadius: 12,
             background: "rgb(var(--ch-white) / 0.03)",
-            border: "1px solid rgb(var(--ch-white) / 0.06)",
+            border: "1px solid transparent",
          }}
       >
          <motion.span
@@ -83,7 +83,7 @@ const HighlightCard = ({ text, index, isMobile }: HighlightCardProps) => {
                height: 32,
                borderRadius: concentricRadius(12, isMobile ? 13 : 15, 10),
                background: `${color}12`,
-               border: `1px solid ${color}20`,
+               border: "1px solid transparent",
                display: "flex",
                alignItems: "center",
                justifyContent: "center",

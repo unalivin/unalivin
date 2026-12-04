@@ -198,7 +198,7 @@ const CertBadge = ({
                      color: accent,
                      padding: "2px 8px",
                      borderRadius: 4,
-                     border: `1px solid ${accent}30`,
+                     border: "1px solid transparent",
                      background: `${accent}08`,
                   }}
                >

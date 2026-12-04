@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { CheckCircle, XCircle, X } from "lucide-react";
 import { GREEN, RED, TEXT_PRIMARY, TEXT_MUTED } from "@/constants/theme";
 import { getUiCopy } from "@data/ui";
-import useLiquidGlass from "@hooks/useLiquidGlass";
 
 interface ToastProps {
    message: string;
@@ -25,15 +24,12 @@ const TOAST_COLORS = {
    },
 };
 
-const GLASS_OPTIONS = { specular: 0.7 };
-
 const DISMISS_HIT_AREA: React.CSSProperties = {
    position: "absolute",
    inset: -10,
 };
 
 const Toast = ({ message, type = "success", visible, onClose }: ToastProps) => {
-   const glassRef = useLiquidGlass<HTMLDivElement>(GLASS_OPTIONS, visible);
    const config = TOAST_COLORS[type] || TOAST_COLORS.success;
    const Icon = config.icon;
 
@@ -41,7 +37,6 @@ const Toast = ({ message, type = "success", visible, onClose }: ToastProps) => {
       <AnimatePresence>
          {visible && (
             <motion.div
-               ref={glassRef}
                className="lg-chip"
                role={type === "error" ? "alert" : "status"}
                aria-live={type === "error" ? undefined : "polite"}
@@ -59,7 +54,7 @@ const Toast = ({ message, type = "success", visible, onClose }: ToastProps) => {
                   gap: 12,
                   padding: "12px 20px",
                   borderRadius: 12,
-                  border: `1px solid ${config.border}`,
+                  border: "1px solid transparent",
                   maxWidth: 360,
                   minWidth: 240,
                }}

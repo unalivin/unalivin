@@ -16,7 +16,7 @@ const TILE_STYLE: React.CSSProperties = {
    width: 44,
    height: 44,
    borderRadius: 10,
-   border: "1px solid rgb(var(--ch-white) / 0.06)",
+   border: "1px solid transparent",
    backgroundColor: "rgba(255, 255, 255, 0.03)",
    display: "flex",
    alignItems: "center",
@@ -28,7 +28,6 @@ const TILE_HOVER: TargetAndTransition = {
    scale: 1.1,
    y: -2,
    color: LAVENDER_LIGHT,
-   borderColor: "rgba(77, 124, 255, 0.3)",
    backgroundColor: "rgba(77, 124, 255, 0.08)",
 };
 const TILE_TAP: TargetAndTransition = { scale: 0.9 };
@@ -41,7 +40,6 @@ const TILE_TRANSITION: Transition = {
    stiffness: 420,
    damping: 18,
    color: COLOR_TWEEN,
-   borderColor: COLOR_TWEEN,
    backgroundColor: COLOR_TWEEN,
 };
 

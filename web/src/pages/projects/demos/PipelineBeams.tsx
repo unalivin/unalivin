@@ -170,7 +170,7 @@ const PipelineBeams = ({ accent, isMobile }: ProjectDemoProps) => {
          style={{
             padding: isMobile ? "14px 10px" : "18px 16px",
             borderRadius: 14,
-            border: "1px solid rgba(255,255,255,0.06)",
+            border: "1px solid transparent",
             background: "rgba(255,255,255,0.015)",
          }}
       >

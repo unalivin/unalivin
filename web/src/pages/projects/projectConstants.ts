@@ -36,19 +36,19 @@ export interface CategoryColors {
 const CATEGORY_COLORS: Record<string, CategoryColors> = {
    Featured: {
       accent: LAVENDER_LIGHT,
-      gradient: `linear-gradient(to right, ${LAVENDER_LIGHT}, #ffd98c)`,
+      gradient: `linear-gradient(to right, ${LAVENDER_LIGHT}, #f0ece4)`,
       bgAlpha: "rgb(var(--ch-blue-light) / ",
       borderAlpha: "rgb(var(--ch-blue-light) / ",
    },
    Community: {
       accent: GREEN,
-      gradient: `linear-gradient(to right, ${GREEN}, #b8893a)`,
+      gradient: `linear-gradient(to right, ${GREEN}, #8f8a80)`,
       bgAlpha: "rgb(var(--ch-green) / ",
       borderAlpha: "rgb(var(--ch-green) / ",
    },
    Collab: {
       accent: LAVENDER_SOFT,
-      gradient: `linear-gradient(to right, ${LAVENDER_SOFT}, #f6c56b)`,
+      gradient: `linear-gradient(to right, ${LAVENDER_SOFT}, #e4dfd6)`,
       bgAlpha: "rgb(var(--ch-sky) / ",
       borderAlpha: "rgb(var(--ch-sky) / ",
    },

@@ -1,11 +1,6 @@
 import { motion } from "motion/react";
 import { Accessibility, Sparkles } from "lucide-react";
-import {
-   DURATION,
-   GLASS_BORDER,
-   MONO_FONT,
-   TEXT_PRIMARY,
-} from "@/constants/theme";
+import { DURATION, MONO_FONT, TEXT_PRIMARY } from "@/constants/theme";
 import useBreakpoint from "@hooks/useBreakpoint";
 import useMotionPreference from "@hooks/useMotionPreference";
 import useScrolledPast from "@hooks/useScrolledPast";
@@ -64,7 +59,7 @@ const MotionPreferenceControl = () => {
             justifyContent: "center",
             gap: 8,
             borderRadius: 12,
-            border: `1px solid ${GLASS_BORDER}`,
+            border: "1px solid transparent",
             background: "var(--color-bg-card)",
             boxShadow: "0 6px 24px rgb(var(--ch-black) / 0.35)",
             color: TEXT_PRIMARY,

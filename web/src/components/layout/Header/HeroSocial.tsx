@@ -7,7 +7,6 @@ import {
 import {
    DURATION,
    EASING,
-   GLASS_BORDER,
    TEXT_PRIMARY,
    TEXT_SECONDARY,
 } from "@/constants/theme";
@@ -18,7 +17,7 @@ const TILE_STYLE: CSSProperties = {
    width: 44,
    height: 44,
    borderRadius: 10,
-   border: `1px solid ${GLASS_BORDER}`,
+   border: "1px solid transparent",
    backgroundColor: "rgba(255, 255, 255, 0.04)",
    display: "flex",
    alignItems: "center",
@@ -30,7 +29,6 @@ const TILE_HOVER: TargetAndTransition = {
    y: -3,
    scale: 1.06,
    color: TEXT_PRIMARY,
-   borderColor: "rgba(255, 255, 255, 0.2)",
    backgroundColor: "rgba(255, 255, 255, 0.08)",
 };
 const TILE_TAP: TargetAndTransition = {

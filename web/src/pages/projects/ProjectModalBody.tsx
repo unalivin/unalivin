@@ -301,7 +301,7 @@ const ProjectModalBody = ({
                            borderRadius: 6,
                            background: "rgb(var(--ch-white) / 0.03)",
                            color: TEXT_SECONDARY,
-                           border: "1px solid rgb(var(--ch-white) / 0.06)",
+                           border: "1px solid transparent",
                         }}
                      >
                         {c}

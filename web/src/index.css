@@ -15,18 +15,18 @@
    --color-bg-card: #0a0a0a;
    --color-bg-card-hover: #141414;
    --color-border: #262626;
-   --color-border-hover: #f6c56b;
-   --color-border-glow: #f6c56b;
+   --color-border-hover: #e4dfd6;
+   --color-border-glow: #e4dfd6;
 
    --color-text-primary: #ededed;
    --color-text-secondary: #c8c8c8;
 
    --color-text-muted: #9a9a9a;
 
-   --color-accent-blue: #f6c56b;
-   --color-action: #f6c56b;
-   --color-accent-cyan: #f6c56b;
-   --color-accent-purple: #f6c56b;
+   --color-accent-blue: #e4dfd6;
+   --color-action: #e4dfd6;
+   --color-accent-cyan: #e4dfd6;
+   --color-accent-purple: #e4dfd6;
 
    --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
@@ -35,12 +35,12 @@
 }
 
 :root {
-   --ch-blue: 246 197 107;
-   --ch-blue-light: 246 197 107;
-   --ch-sky: 246 197 107;
-   --ch-green: 47 213 138;
-   --ch-amber: 246 197 107;
-   --ch-red: 221 65 76;
+   --ch-blue: 228 223 214;
+   --ch-blue-light: 228 223 214;
+   --ch-sky: 228 223 214;
+   --ch-green: 168 184 169;
+   --ch-amber: 228 223 214;
+   --ch-red: 217 138 143;
    --ch-white: 255 255 255;
    --ch-black: 0 0 0;
    --ch-text: 255 255 255;
@@ -112,7 +112,7 @@ body {
 }
 
 ::selection {
-   background-color: #f6c56b;
+   background-color: #e4dfd6;
    color: #000;
 }
 
@@ -134,7 +134,7 @@ body {
    border-radius: 8px;
    background: var(--color-bg-card);
    color: var(--color-text-primary);
-   border: 1px solid rgb(var(--ch-white) / 0.12);
+   border: 1px solid transparent;
    font-size: 0.875rem;
    font-weight: 600;
    transform: translateY(-150%);
@@ -335,7 +335,7 @@ html[data-motion="reduced"] .project-action:active {
    flex: 1;
    min-width: 16px;
    height: 1px;
-   background: linear-gradient(90deg, #f6c56b, #383838);
+   background: linear-gradient(90deg, #e4dfd6, #383838);
 }
 
 .subsection-heading {
@@ -368,7 +368,7 @@ html[data-motion="reduced"] .project-action:active {
    min-width: 24px;
    height: 24px;
    margin-left: auto;
-   border: 1px solid var(--color-border-hover);
+   border: 1px solid transparent;
    border-radius: 6px;
    color: var(--color-text-secondary);
    font-family: var(--font-mono);
@@ -462,124 +462,71 @@ html[data-motion="reduced"] .project-action:active {
 
 .glass-card {
    position: relative;
-   background: linear-gradient(
-      180deg,
-      rgb(var(--ch-white) / 0.07),
-      rgb(var(--ch-white) / 0.025)
-   );
-   border: 1px solid rgb(var(--ch-white) / 0.09);
+   background: rgb(var(--ch-white) / 0.045);
    border-radius: 20px;
-   -webkit-backdrop-filter: blur(14px) saturate(1.4);
-   backdrop-filter: blur(14px) saturate(1.4);
-   box-shadow:
-      0 18px 48px rgb(var(--ch-black) / 0.4),
-      inset 0 1px 1px rgb(var(--ch-white) / 0.35),
-      inset 0 -8px 20px rgb(var(--ch-white) / 0.03);
-   transition:
-      background 0.3s var(--ease-standard),
-      border-color 0.3s var(--ease-standard),
-      box-shadow 0.3s var(--ease-standard);
+   -webkit-backdrop-filter: blur(14px) saturate(1.3);
+   backdrop-filter: blur(14px) saturate(1.3);
+   box-shadow: 0 18px 48px rgb(var(--ch-black) / 0.4);
+   transition: background-color 0.3s var(--ease-standard);
+}
+
+.lg-nav {
+   -webkit-backdrop-filter: blur(16px) saturate(1.3);
+   backdrop-filter: blur(16px) saturate(1.3);
+   box-shadow: 0 8px 30px rgb(var(--ch-black) / 0.3);
+}
+
+.lg-pop {
+   background: rgb(var(--ch-white) / 0.07);
+   -webkit-backdrop-filter: blur(18px) saturate(1.3);
+   backdrop-filter: blur(18px) saturate(1.3);
+   box-shadow: 0 20px 50px rgb(var(--ch-black) / 0.5);
+}
+
+.lg-chip {
+   background: rgb(var(--ch-white) / 0.08);
+   -webkit-backdrop-filter: blur(10px) saturate(1.3);
+   backdrop-filter: blur(10px) saturate(1.3);
+   box-shadow: 0 8px 24px rgb(var(--ch-black) / 0.4);
 }
 
 .glass-card:focus-visible,
 .glass-card:has(:focus-visible) {
-   border-color: rgb(var(--ch-white) / 0.2);
-   background: linear-gradient(
-      180deg,
-      rgb(var(--ch-white) / 0.11),
-      rgb(var(--ch-white) / 0.045)
-   );
-   box-shadow:
-      0 18px 48px rgb(var(--ch-black) / 0.4),
-      inset 0 1px 1px rgb(var(--ch-white) / 0.5),
-      inset 0 -8px 20px rgb(var(--ch-white) / 0.05);
+   background-color: rgb(var(--ch-white) / 0.08);
 }
 
 @media (hover: hover) and (pointer: fine) {
    .glass-card:hover {
-      border-color: rgb(var(--ch-white) / 0.2);
-      background: linear-gradient(
-         180deg,
-         rgb(var(--ch-white) / 0.11),
-         rgb(var(--ch-white) / 0.045)
-      );
-      box-shadow:
-         0 22px 56px rgb(var(--ch-black) / 0.45),
-         inset 0 1px 1px rgb(var(--ch-white) / 0.5),
-         inset 0 -8px 20px rgb(var(--ch-white) / 0.05);
+      background-color: rgb(var(--ch-white) / 0.075);
    }
 }
 
-.lg-nav {
-   -webkit-backdrop-filter: blur(16px) saturate(1.5);
-   backdrop-filter: blur(16px) saturate(1.5);
-   box-shadow:
-      inset 0 -1px 0 rgb(var(--ch-white) / 0.1),
-      inset 0 -10px 18px rgb(var(--ch-white) / 0.025),
-      0 8px 30px rgb(var(--ch-black) / 0.3);
-}
-
-.lg-pop {
-   background: linear-gradient(
-      180deg,
+.lg-refract {
+   --lg-sheen: radial-gradient(
+      circle 240px at var(--lg-x, 20%) var(--lg-y, 0%),
       rgb(var(--ch-white) / 0.1),
-      rgb(var(--ch-white) / 0.04)
+      transparent 70%
    );
-   -webkit-backdrop-filter: blur(18px) saturate(1.5);
-   backdrop-filter: blur(18px) saturate(1.5);
-   box-shadow:
-      0 20px 50px rgb(var(--ch-black) / 0.5),
-      inset 0 1px 1px rgb(var(--ch-white) / 0.4),
-      inset 0 -8px 20px rgb(var(--ch-white) / 0.04),
-      inset 0 0 0 1px rgb(var(--ch-white) / 0.12);
 }
 
-.lg-chip {
-   background: linear-gradient(
-      180deg,
-      rgb(var(--ch-white) / 0.12),
-      rgb(var(--ch-white) / 0.05)
-   );
-   -webkit-backdrop-filter: blur(10px) saturate(1.5);
-   backdrop-filter: blur(10px) saturate(1.5);
-   box-shadow:
-      0 8px 24px rgb(var(--ch-black) / 0.4),
-      inset 0 1px 1px rgb(var(--ch-white) / 0.45),
-      inset 0 0 0 1px rgb(var(--ch-white) / 0.14);
-}
-
-.glass-card.lg-active {
+.glass-card.lg-refract,
+.lg-pop.lg-refract,
+.lg-chip.lg-refract,
+.palette.lg-refract {
+   background: var(--lg-sheen), rgb(var(--ch-white) / 0.03);
    box-shadow:
       0 18px 48px rgb(var(--ch-black) / 0.4),
-      inset 0 -8px 20px rgb(var(--ch-white) / 0.03);
+      inset 0 0 32px rgb(var(--ch-white) / 0.035);
 }
 
-.lg-pop.lg-active {
-   box-shadow:
-      0 20px 50px rgb(var(--ch-black) / 0.5),
-      inset 0 -8px 20px rgb(var(--ch-white) / 0.04);
+.lg-nav.lg-refract {
+   box-shadow: 0 8px 30px rgb(var(--ch-black) / 0.3);
 }
 
-.lg-chip.lg-active {
-   box-shadow: 0 8px 24px rgb(var(--ch-black) / 0.4);
-}
-
-.lg-canvas {
-   position: absolute;
-   inset: 0;
-   width: 100%;
-   height: 100%;
-   border-radius: inherit;
-   pointer-events: none;
-}
-
-.lg-rim-2d::after {
-   content: "";
-   position: absolute;
-   inset: 0;
-   border-radius: inherit;
-   background: var(--lg-rim) center / 100% 100% no-repeat;
-   pointer-events: none;
+@media (hover: hover) and (pointer: fine) {
+   .glass-card.lg-refract:hover {
+      background: var(--lg-sheen), rgb(var(--ch-white) / 0.05);
+   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -781,7 +728,7 @@ html[data-motion="reduced"] .face-mark {
    gap: 8px;
    min-height: 36px;
    padding: 0 10px;
-   border: 1px solid rgb(255 255 255 / 0.08);
+   border: 1px solid transparent;
    border-radius: 10px;
    background: rgb(255 255 255 / 0.03);
    color: var(--color-text-secondary);
@@ -794,7 +741,7 @@ html[data-motion="reduced"] .face-mark {
 @media (hover: hover) {
    .palette-trigger:hover {
       color: var(--color-text-primary);
-      border-color: var(--color-border-hover);
+      border-color: transparent;
    }
 }
 
@@ -838,13 +785,13 @@ html[data-motion="reduced"] .face-mark {
 }
 
 .btn-primary:focus-visible {
-   background: #f6c56b;
+   background: #e4dfd6;
    transform: translateY(-1px);
 }
 
 @media (hover: hover) and (pointer: fine) {
    .btn-primary:hover {
-      background: #f6c56b;
+      background: #e4dfd6;
       transform: translateY(-1px);
    }
 }
@@ -853,7 +800,7 @@ html[data-motion="reduced"] .face-mark {
    background: rgb(var(--ch-white) / 0.08);
    color: var(--color-text-primary);
    font-weight: 600;
-   border: 1px solid rgb(var(--ch-white) / 0.06);
+   border: 1px solid transparent;
    border-radius: 8px;
    padding: 12px 28px;
    cursor: pointer;
@@ -865,14 +812,14 @@ html[data-motion="reduced"] .face-mark {
 
 .btn-outline:focus-visible {
    background: rgb(var(--ch-white) / 0.14);
-   border-color: rgb(var(--ch-white) / 0.12);
+   border-color: transparent;
    transform: translateY(-1px);
 }
 
 @media (hover: hover) and (pointer: fine) {
    .btn-outline:hover {
       background: rgb(var(--ch-white) / 0.14);
-      border-color: rgb(var(--ch-white) / 0.12);
+      border-color: transparent;
       transform: translateY(-1px);
    }
 }
@@ -891,7 +838,7 @@ html[data-motion="reduced"] .face-mark {
 }
 
 .btn-pill:focus-visible {
-   background: #f6c56b;
+   background: #e4dfd6;
    transform: translateY(-1px);
 }
 
@@ -961,7 +908,7 @@ html[data-motion="reduced"] .face-mark {
    gap: 12px;
    min-height: 44px;
    padding: 10px 12px;
-   border: 1px solid var(--color-border);
+   border: 1px solid transparent;
    border-radius: 10px;
    background: rgb(var(--ch-white) / 0.02);
    color: var(--color-text-secondary);
@@ -994,18 +941,14 @@ html[data-motion="reduced"] .face-mark {
 
 .disclosure > summary:focus-visible,
 .disclosure[open] > summary {
-   border-color: color-mix(in srgb, var(--disclosure-accent) 35%, transparent);
+   border-color: transparent;
    background: color-mix(in srgb, var(--disclosure-accent) 6%, transparent);
    color: var(--color-text-primary);
 }
 
 @media (hover: hover) {
    .disclosure > summary:hover {
-      border-color: color-mix(
-         in srgb,
-         var(--disclosure-accent) 35%,
-         transparent
-      );
+      border-color: transparent;
       background: color-mix(in srgb, var(--disclosure-accent) 6%, transparent);
       color: var(--color-text-primary);
    }
@@ -1054,18 +997,18 @@ html[data-motion="reduced"] .face-mark {
 .tag-purple {
    background: rgb(184 184 184 / 0.12);
    color: #b8b8b8;
-   border: 1px solid rgb(184 184 184 / 0.2);
+   border: 1px solid transparent;
 }
 
 .tag-purple:focus-visible {
    background: rgb(184 184 184 / 0.2);
-   border-color: rgb(184 184 184 / 0.35);
+   border-color: transparent;
 }
 
 @media (hover: hover) {
    .tag-purple:hover {
-      background: rgb(246 197 107 / 0.2);
-      border-color: rgb(246 197 107 / 0.35);
+      background: rgb(228 223 214 / 0.2);
+      border-color: transparent;
    }
 }
 
@@ -1077,7 +1020,7 @@ html[data-motion="reduced"] .face-mark {
    font-weight: 500;
    color: var(--color-text-secondary);
    background: rgb(var(--ch-white) / 0.05);
-   border: 1px solid rgb(var(--ch-white) / 0.08);
+   border: 1px solid transparent;
    border-radius: 9999px;
    padding: 6px 16px;
 }
@@ -1151,15 +1094,6 @@ html[data-motion="reduced"] .face-mark {
    background-size: 40% 100%;
    animation: shimmer 1.5s ease-in-out infinite;
    pointer-events: none;
-}
-
-.footer-fade {
-   background: linear-gradient(
-      180deg,
-      transparent 0%,
-      rgb(56 56 56 / 0.22) 60%,
-      rgb(246 197 107 / 0.14) 100%
-   );
 }
 
 .footer-link {

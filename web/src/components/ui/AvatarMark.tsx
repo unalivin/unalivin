@@ -1,10 +1,5 @@
 import FaceMark from "./FaceMark";
-import {
-   AVATAR_SIZE,
-   CARD_FILL,
-   DISC_DIAMETER,
-   HAIRLINE,
-} from "./devAvatarData";
+import { AVATAR_SIZE, CARD_FILL, DISC_DIAMETER } from "./devAvatarData";
 
 const AvatarMark = () => (
    <div
@@ -13,7 +8,7 @@ const AvatarMark = () => (
          inset: (AVATAR_SIZE - DISC_DIAMETER) / 2,
          borderRadius: "50%",
          background: CARD_FILL,
-         border: `1px solid ${HAIRLINE}`,
+         border: "1px solid transparent",
          display: "flex",
          alignItems: "center",
          justifyContent: "center",

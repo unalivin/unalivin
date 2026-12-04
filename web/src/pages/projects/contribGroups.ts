@@ -18,8 +18,7 @@ import {
 const COPY = getSectionCopy("projects");
 
 export type ContribGroupId =
-   | OpenSourceContribution["status"]
-   | CommunityDiscussion["status"];
+   OpenSourceContribution["status"] | CommunityDiscussion["status"];
 
 export interface ContribItem {
    repo: string;

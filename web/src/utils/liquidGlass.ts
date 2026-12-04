@@ -1,281 +1,339 @@
 import {
-   createGlassRenderer,
-   type GlassFrame,
-   type GlassRenderer,
-} from "./glass/renderer";
-import { drawFallbackRim, supportsRoundRect } from "./glass/fallbackRim";
+   buildDisplacementField,
+   fieldToDataUrl,
+} from "./glass/displacementField";
+import { GLASS_PROFILE } from "./glass/profile";
 
-export type GlassEdge = "top" | "right" | "bottom" | "left";
+export const GLASS_SELECTOR =
+   ".glass-card, .lg-nav, .lg-pop, .lg-chip, .palette";
 
-export interface LiquidGlassOptions {
-   specular?: number;
-   radius?: number | null;
-   open?: readonly GlassEdge[];
-}
-
-export interface LiquidGlassHandle {
-   supported: boolean;
-   refresh: () => void;
-   destroy: () => void;
-}
-
-export const GLASS_PROFILE = {
-   bend: 2,
-   rim: 45,
-   dispersion: 0.15,
-   zoom: 1.15,
-} as const;
-
-const DEFAULT_SPECULAR = 0.9;
-const MAX_PIXEL_RATIO = 1.5;
-const OPEN_EXTENT = 600;
-const LIGHT_STEP_PX = 6;
-const FRAME_INTERVAL_MS = 33;
-const RESIZE_DEBOUNCE_MS = 120;
-const RIM_PROPERTY = "--lg-rim";
-const DEFAULT_LIGHT = [0.3, 0.2] as const;
+const SVG_NS = "http://www.w3.org/2000/svg";
+const ACTIVE_CLASS = "lg-refract";
+const MAX_ACTIVE = 8;
+const VIEWPORT_MARGIN = "120px";
+const RESIZE_DEBOUNCE_MS = 140;
+const LITE_KEY = "lg-lite";
+const WARMUP_MS = 1500;
+const SCROLL_IDLE_MS = 400;
+const SAMPLE_FRAMES = 60;
+const SLOW_FRAME_MS = 34;
+const SLOW_SHARE = 0.35;
+const IGNORED_FRAME_MS = 250;
+const REFRACTION_FILTER = "brightness(1.08) saturate(1.15)";
 
 interface Entry {
    el: HTMLElement;
-   canvas: HTMLCanvasElement;
-   context: ImageBitmapRenderingContext;
-   specular: number;
-   radius: number | null;
-   extend: readonly [number, number, number, number];
-   visible: boolean;
-   dirty: boolean;
-   lastLight: readonly [number, number];
+   id: string;
+   filter: SVGFilterElement;
+   ratio: number;
+   active: boolean;
+   width: number;
+   height: number;
+   radius: number;
+   resizeTimer: number;
 }
 
-const entries = new Set<Entry>();
-const pointer = { x: 0, y: 0, active: false };
+const CHANNELS = [
+   { key: "r", matrix: "1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0", skew: -1 },
+   { key: "g", matrix: "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0", skew: 0 },
+   { key: "b", matrix: "0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0", skew: 1 },
+] as const;
 
-let renderer: GlassRenderer | null | undefined;
-let frameRequest = 0;
-let lastFrameAt = 0;
-let listening = false;
-let observer: IntersectionObserver | undefined;
+const refractionSupported = () =>
+   typeof document !== "undefined" &&
+   /Chrome\/\d+/.test(navigator.userAgent) &&
+   typeof CSS !== "undefined" &&
+   CSS.supports("backdrop-filter", "url(#a)");
 
-const getRenderer = () => {
-   if (renderer === undefined && typeof document !== "undefined") {
-      renderer = createGlassRenderer();
+const prefersLite = () => {
+   if (
+      globalThis.matchMedia?.("(prefers-reduced-transparency: reduce)").matches
+   )
+      return true;
+   try {
+      return sessionStorage.getItem(LITE_KEY) === "1";
+   } catch {
+      return false;
    }
-   return renderer ?? null;
 };
 
-export const isLiquidGlassSupported = () =>
-   getRenderer() !== null || supportsRoundRect();
-
-const resolveRadius = (el: HTMLElement, override: number | null) => {
-   if (override !== null) return override;
+const readRadius = (el: HTMLElement, width: number, height: number) => {
    const raw = getComputedStyle(el).borderTopLeftRadius || "0px";
    const value = Number.parseFloat(raw) || 0;
-   return raw.trim().endsWith("%")
-      ? (value / 100) * Math.min(el.offsetWidth, el.offsetHeight)
+   const px = raw.trim().endsWith("%")
+      ? (value / 100) * Math.min(width, height)
       : value;
+   return Math.min(px, Math.min(width, height) / 2);
 };
 
-const extendFor = (open: readonly GlassEdge[]) =>
-   (["top", "right", "bottom", "left"] as const).map((edge) =>
-      open.includes(edge) ? OPEN_EXTENT : 0,
-   ) as unknown as readonly [number, number, number, number];
-
-const lightFor = (entry: Entry, width: number, height: number) => {
-   if (!pointer.active) {
-      return [width * DEFAULT_LIGHT[0], height * DEFAULT_LIGHT[1]] as const;
-   }
-   const rect = entry.el.getBoundingClientRect();
-   return [pointer.x - rect.left, pointer.y - rect.top] as const;
+const filterMarkup = (
+   url: string,
+   width: number,
+   height: number,
+   scale: number,
+) => {
+   const channels = CHANNELS.map(({ key, matrix, skew }) => {
+      const amount = scale * (1 + skew * GLASS_PROFILE.dispersion);
+      return [
+         `<feDisplacementMap in="SourceGraphic" in2="field" scale="${amount.toFixed(2)}" xChannelSelector="R" yChannelSelector="G" result="d${key}"/>`,
+         `<feColorMatrix in="d${key}" type="matrix" values="${matrix}" result="c${key}"/>`,
+      ].join("");
+   }).join("");
+   return [
+      `<feImage href="${url}" x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="none" result="field"/>`,
+      channels,
+      `<feBlend in="cr" in2="cg" mode="screen" result="rg"/>`,
+      `<feBlend in="rg" in2="cb" mode="screen"/>`,
+   ].join("");
 };
 
-const paint = (entry: Entry, active: GlassRenderer) => {
-   const width = entry.el.offsetWidth;
-   const height = entry.el.offsetHeight;
-   if (!width || !height) return;
-   const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
-   const light = lightFor(entry, width, height);
-   const frame: GlassFrame = {
-      width,
-      height,
-      pixelRatio,
-      radius: resolveRadius(entry.el, entry.radius),
-      extend: entry.extend,
-      light,
-      shine: entry.specular,
-      ...GLASS_PROFILE,
-   };
-   active.draw(frame, entry.context);
-   entry.lastLight = light;
-   entry.dirty = false;
-};
+export const startLiquidGlass = () => {
+   if (!refractionSupported() || prefersLite()) return () => undefined;
 
-const flush = (now: number) => {
-   frameRequest = 0;
-   const active = getRenderer();
-   if (!active) return;
-   if (now - lastFrameAt < FRAME_INTERVAL_MS) {
-      frameRequest = requestAnimationFrame(flush);
-      return;
-   }
-   lastFrameAt = now;
-   for (const entry of entries) {
-      if (!entry.visible) continue;
-      const light = lightFor(
-         entry,
-         entry.el.offsetWidth,
-         entry.el.offsetHeight,
-      );
-      const moved =
-         Math.abs(light[0] - entry.lastLight[0]) +
-            Math.abs(light[1] - entry.lastLight[1]) >
-         LIGHT_STEP_PX;
-      if (entry.dirty || (pointer.active && moved)) paint(entry, active);
-   }
-};
+   const entries = new Map<Element, Entry>();
+   const defs = document.createElementNS(SVG_NS, "defs");
+   const sheet = document.createElementNS(SVG_NS, "svg");
+   sheet.setAttribute("aria-hidden", "true");
+   sheet.setAttribute("focusable", "false");
+   sheet.style.cssText =
+      "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+   sheet.append(defs);
+   document.body.append(sheet);
 
-const schedule = () => {
-   if (!frameRequest) frameRequest = requestAnimationFrame(flush);
-};
+   const startedAt = performance.now();
+   let counter = 0;
+   let stopped = false;
+   let pointerFrame = 0;
+   let pointerX = 0;
+   let pointerY = 0;
+   let probeFrame = 0;
+   let probeIdleTimer = 0;
+   let probeLast = 0;
+   let probeTimes: number[] = [];
 
-const onPointerMove = (event: PointerEvent) => {
-   pointer.x = event.clientX;
-   pointer.y = event.clientY;
-   pointer.active = true;
-   schedule();
-};
-
-const onVisibility = (records: IntersectionObserverEntry[]) => {
-   for (const record of records) {
-      for (const entry of entries) {
-         if (entry.el !== record.target) continue;
-         entry.visible = record.isIntersecting;
-         entry.dirty ||= record.isIntersecting;
-      }
-   }
-   schedule();
-};
-
-const listen = () => {
-   if (listening) return;
-   listening = true;
-   observer = new IntersectionObserver(onVisibility, { rootMargin: "120px" });
-   addEventListener("pointermove", onPointerMove, { passive: true });
-};
-
-const unlisten = () => {
-   if (!listening || entries.size) return;
-   listening = false;
-   observer?.disconnect();
-   observer = undefined;
-   removeEventListener("pointermove", onPointerMove);
-   cancelAnimationFrame(frameRequest);
-   frameRequest = 0;
-};
-
-const attachCanvas = (el: HTMLElement) => {
-   if (getComputedStyle(el).position === "static")
-      el.style.position = "relative";
-   const canvas = document.createElement("canvas");
-   canvas.className = "lg-canvas";
-   canvas.setAttribute("aria-hidden", "true");
-   el.append(canvas);
-   return canvas;
-};
-
-const mountCanvas = (
-   el: HTMLElement,
-   options: LiquidGlassOptions,
-   active: GlassRenderer,
-): LiquidGlassHandle => {
-   const canvas = attachCanvas(el);
-   const context = canvas.getContext("bitmaprenderer");
-   if (!context) {
-      canvas.remove();
-      return { supported: false, refresh: () => {}, destroy: () => {} };
-   }
-   const entry: Entry = {
-      el,
-      canvas,
-      context,
-      specular: options.specular ?? DEFAULT_SPECULAR,
-      radius: options.radius ?? null,
-      extend: extendFor(options.open ?? []),
-      visible: false,
-      dirty: true,
-      lastLight: [0, 0],
-   };
-   entries.add(entry);
-   listen();
-   observer?.observe(el);
-   el.classList.add("lg-active");
-
-   const refresh = () => {
-      entry.dirty = true;
-      schedule();
-   };
-   const resize = new ResizeObserver(refresh);
-   resize.observe(el);
-   paint(entry, active);
-
-   return {
-      supported: true,
-      refresh,
-      destroy: () => {
-         resize.disconnect();
-         observer?.unobserve(el);
-         entries.delete(entry);
-         canvas.remove();
-         el.classList.remove("lg-active");
-         unlisten();
-      },
-   };
-};
-
-const mountFallback = (
-   el: HTMLElement,
-   options: LiquidGlassOptions,
-): LiquidGlassHandle => {
-   const specular = options.specular ?? DEFAULT_SPECULAR;
-   const refresh = () => {
+   const rebuild = (entry: Entry) => {
+      const { el } = entry;
       const width = el.offsetWidth;
       const height = el.offsetHeight;
-      if (!width || !height) return;
-      const radius = resolveRadius(el, options.radius ?? null);
-      el.style.setProperty(
-         RIM_PROPERTY,
-         `url(${drawFallbackRim(width, height, radius, specular)})`,
+      if (width < 2 || height < 2) return false;
+      const radius = readRadius(el, width, height);
+      if (
+         width === entry.width &&
+         height === entry.height &&
+         radius === entry.radius
+      )
+         return true;
+      const field = buildDisplacementField(
+         width,
+         height,
+         radius,
+         GLASS_PROFILE,
       );
+      const url = fieldToDataUrl(field);
+      if (!url) return false;
+      entry.width = width;
+      entry.height = height;
+      entry.radius = radius;
+      entry.filter.setAttribute("width", String(width));
+      entry.filter.setAttribute("height", String(height));
+      entry.filter.innerHTML = filterMarkup(url, width, height, field.scale);
+      return true;
    };
-   refresh();
-   el.classList.add("lg-active", "lg-rim-2d");
 
-   let timer: number | undefined;
-   const resize = new ResizeObserver(() => {
-      globalThis.clearTimeout(timer);
-      timer = globalThis.setTimeout(refresh, RESIZE_DEBOUNCE_MS);
-   });
-   resize.observe(el);
+   const activate = (entry: Entry) => {
+      if (entry.active || !rebuild(entry)) return;
+      entry.active = true;
+      const value = `url(#${entry.id}) ${REFRACTION_FILTER}`;
+      entry.el.style.setProperty("backdrop-filter", value);
+      entry.el.style.setProperty("-webkit-backdrop-filter", value);
+      entry.el.classList.add(ACTIVE_CLASS);
+   };
 
-   return {
-      supported: true,
-      refresh,
-      destroy: () => {
-         resize.disconnect();
-         globalThis.clearTimeout(timer);
-         el.style.removeProperty(RIM_PROPERTY);
-         el.classList.remove("lg-active", "lg-rim-2d");
+   const deactivate = (entry: Entry) => {
+      if (!entry.active) return;
+      entry.active = false;
+      entry.el.style.removeProperty("backdrop-filter");
+      entry.el.style.removeProperty("-webkit-backdrop-filter");
+      entry.el.classList.remove(ACTIVE_CLASS);
+   };
+
+   const reconcile = () => {
+      const visible = [...entries.values()]
+         .filter((entry) => entry.ratio > 0)
+         .sort((a, b) => b.ratio - a.ratio)
+         .slice(0, MAX_ACTIVE);
+      const keep = new Set(visible);
+      for (const entry of entries.values()) {
+         if (!keep.has(entry)) deactivate(entry);
+      }
+      for (const entry of visible) activate(entry);
+   };
+
+   const visibility = new IntersectionObserver(
+      (records) => {
+         for (const record of records) {
+            const entry = entries.get(record.target);
+            if (entry) {
+               entry.ratio = record.isIntersecting
+                  ? Math.max(record.intersectionRatio, 0.001)
+                  : 0;
+            }
+         }
+         reconcile();
       },
+      { rootMargin: VIEWPORT_MARGIN, threshold: [0, 0.25, 0.5, 0.75, 1] },
+   );
+
+   const resizing = new ResizeObserver((records) => {
+      for (const record of records) {
+         const entry = entries.get(record.target);
+         if (!entry) continue;
+         globalThis.clearTimeout(entry.resizeTimer);
+         entry.resizeTimer = globalThis.setTimeout(() => {
+            if (stopped || !entry.active) return;
+            rebuild(entry);
+         }, RESIZE_DEBOUNCE_MS);
+      }
+   });
+
+   const register = (el: HTMLElement) => {
+      if (entries.has(el)) return;
+      const id = `lg-${counter++}`;
+      const filter = document.createElementNS(SVG_NS, "filter");
+      filter.setAttribute("id", id);
+      filter.setAttribute("filterUnits", "userSpaceOnUse");
+      filter.setAttribute("primitiveUnits", "userSpaceOnUse");
+      filter.setAttribute("x", "0");
+      filter.setAttribute("y", "0");
+      filter.setAttribute("color-interpolation-filters", "sRGB");
+      defs.append(filter);
+      entries.set(el, {
+         el,
+         id,
+         filter,
+         ratio: 0,
+         active: false,
+         width: 0,
+         height: 0,
+         radius: -1,
+         resizeTimer: 0,
+      });
+      visibility.observe(el);
+      resizing.observe(el);
    };
-};
 
-const liquidGlass = (
-   el: HTMLElement,
-   options: LiquidGlassOptions = {},
-): LiquidGlassHandle => {
-   const active = getRenderer();
-   if (active) return mountCanvas(el, options, active);
-   if (supportsRoundRect()) return mountFallback(el, options);
-   return { supported: false, refresh: () => {}, destroy: () => {} };
-};
+   const unregister = (el: Element) => {
+      const entry = entries.get(el);
+      if (!entry) return;
+      globalThis.clearTimeout(entry.resizeTimer);
+      visibility.unobserve(el);
+      resizing.unobserve(el);
+      entry.filter.remove();
+      entries.delete(el);
+   };
 
-export default liquidGlass;
+   const scan = (root: ParentNode) => {
+      if (root instanceof HTMLElement && root.matches(GLASS_SELECTOR))
+         register(root);
+      for (const el of root.querySelectorAll<HTMLElement>(GLASS_SELECTOR))
+         register(el);
+   };
+
+   const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+         for (const node of record.addedNodes) {
+            if (node instanceof HTMLElement) scan(node);
+         }
+      }
+      for (const el of [...entries.keys()]) {
+         if (!el.isConnected) unregister(el);
+      }
+   });
+
+   const paintLight = () => {
+      pointerFrame = 0;
+      for (const entry of entries.values()) {
+         if (!entry.active) continue;
+         const rect = entry.el.getBoundingClientRect();
+         entry.el.style.setProperty("--lg-x", `${pointerX - rect.left}px`);
+         entry.el.style.setProperty("--lg-y", `${pointerY - rect.top}px`);
+      }
+   };
+
+   const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(paintLight);
+   };
+
+   const rememberLite = () => {
+      try {
+         sessionStorage.setItem(LITE_KEY, "1");
+      } catch {
+         return;
+      }
+   };
+
+   const degrade = () => {
+      rememberLite();
+      teardown();
+   };
+
+   const sampleFrame = (now: number) => {
+      probeFrame = 0;
+      const delta = now - probeLast;
+      probeLast = now;
+      if (delta < IGNORED_FRAME_MS) probeTimes.push(delta);
+      if (probeTimes.length >= SAMPLE_FRAMES) {
+         const slow = probeTimes.filter((time) => time > SLOW_FRAME_MS).length;
+         const share = slow / probeTimes.length;
+         probeTimes = [];
+         if (share > SLOW_SHARE) {
+            degrade();
+            return;
+         }
+      }
+      probeFrame = requestAnimationFrame(sampleFrame);
+   };
+
+   const onScroll = () => {
+      if (performance.now() - startedAt < WARMUP_MS) return;
+      globalThis.clearTimeout(probeIdleTimer);
+      probeIdleTimer = globalThis.setTimeout(() => {
+         cancelAnimationFrame(probeFrame);
+         probeFrame = 0;
+         probeTimes = [];
+      }, SCROLL_IDLE_MS);
+      if (!probeFrame) {
+         probeLast = performance.now();
+         probeFrame = requestAnimationFrame(sampleFrame);
+      }
+   };
+
+   function teardown() {
+      if (stopped) return;
+      stopped = true;
+      cancelAnimationFrame(pointerFrame);
+      cancelAnimationFrame(probeFrame);
+      globalThis.clearTimeout(probeIdleTimer);
+      mutations.disconnect();
+      visibility.disconnect();
+      resizing.disconnect();
+      globalThis.removeEventListener("pointermove", onPointerMove);
+      globalThis.removeEventListener("scroll", onScroll);
+      for (const entry of entries.values()) {
+         globalThis.clearTimeout(entry.resizeTimer);
+         deactivate(entry);
+      }
+      entries.clear();
+      sheet.remove();
+   }
+
+   scan(document.body);
+   mutations.observe(document.body, { childList: true, subtree: true });
+   globalThis.addEventListener("pointermove", onPointerMove, { passive: true });
+   globalThis.addEventListener("scroll", onScroll, { passive: true });
+
+   return teardown;
+};

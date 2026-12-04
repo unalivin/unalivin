@@ -2,7 +2,6 @@ import type { TargetAndTransition } from "motion/react";
 
 export const CHIP_LIFT: TargetAndTransition = {
    scale: 1.06,
-   borderColor: "rgba(255, 255, 255, 0.14)",
    backgroundColor: "rgba(255, 255, 255, 0.04)",
 };
 

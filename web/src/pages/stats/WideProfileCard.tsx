@@ -48,7 +48,7 @@ export const WideProfileCard = ({
             gap: 18,
             padding: isMobile ? "18px 16px" : "22px",
             borderRadius: 20,
-            border: "1px solid rgb(var(--ch-white) / 0.06)",
+            border: "1px solid transparent",
             background: "var(--color-bg-card)",
             minWidth: 0,
          }}

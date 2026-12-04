@@ -535,8 +535,8 @@ export const tally = (groups: number[]): Figure | undefined => {
    const unit =
       BLOCK_UNIT * Math.max(1, Math.ceil(total / (BLOCK_UNIT * BLOCK_MAX)));
    const tones = groups.flatMap((n, g) =>
-      range(Math.round(n / unit)).map(
-         (): FigureTone => (g ? "faint" : "solid"),
+      range(Math.round(n / unit)).map((): FigureTone =>
+         g ? "faint" : "solid",
       ),
    );
    if (!tones.length) return undefined;

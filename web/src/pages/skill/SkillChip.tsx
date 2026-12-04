@@ -13,7 +13,6 @@ import { CHIP_SIZES } from "./skillChipStyles";
 const TRANSPARENT = "rgba(255, 255, 255, 0)";
 const CHIP_TRANSITION: Transition = {
    scale: { type: "spring", stiffness: 500, damping: 28 },
-   borderColor: { duration: 0.2 },
    backgroundColor: { duration: 0.2 },
 };
 

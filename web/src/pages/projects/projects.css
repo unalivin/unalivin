@@ -23,7 +23,7 @@
    min-width: 0;
    min-height: 48px;
    padding: 0 12px;
-   border: 1px solid var(--color-border-hover);
+   border: 1px solid transparent;
    border-radius: 12px;
    background: var(--color-bg-card);
    color: var(--color-text-secondary);
@@ -87,7 +87,7 @@
 }
 
 .project-card--spotlight {
-   border-color: color-mix(in srgb, var(--project-accent) 30%, transparent);
+   border-color: transparent;
 }
 
 html[data-motion="full"] .project-card:has(:focus-visible) {
@@ -199,7 +199,7 @@ html[data-motion="full"] .project-card:has(:focus-visible) {
 
 .project-card-tags span {
    padding: 3px 8px;
-   border: 1px solid var(--color-border);
+   border: 1px solid transparent;
    border-radius: 6px;
    color: var(--color-text-secondary);
    font-family: var(--font-mono);
@@ -247,7 +247,7 @@ html[data-motion="full"] .project-card:has(:focus-visible) {
 }
 
 .project-action--primary {
-   border-color: var(--color-border-hover);
+   border-color: transparent;
    background: rgb(var(--ch-white) / 0.04);
    color: var(--color-text-primary);
 }
@@ -287,7 +287,7 @@ html[data-motion="full"] .project-card:has(:focus-visible) {
 .contrib-digest {
    position: relative;
    padding: 16px;
-   border-color: rgb(var(--ch-green) / 0.2);
+   border-color: transparent;
 }
 
 .contrib-digest-ring {
@@ -339,7 +339,7 @@ html[data-motion="full"] .project-card:has(:focus-visible) {
    --pad: 17;
    --own: 12;
    padding: 8px 12px;
-   border: 1px solid rgb(var(--ch-white) / 0.06);
+   border: 1px solid transparent;
    background: rgb(var(--ch-white) / 0.03);
    color: var(--color-text-secondary);
    font-family: var(--font-mono);
@@ -670,7 +670,7 @@ html[data-motion="full"] .project-card:has(:focus-visible) {
    align-items: center;
    gap: 6px;
    padding: 2px 8px;
-   border: 1px solid color-mix(in srgb, var(--evidence-tint) 22%, transparent);
+   border: 1px solid transparent;
    border-radius: 999px;
    background: color-mix(in srgb, var(--evidence-tint) 6%, transparent);
    color: color-mix(
@@ -811,7 +811,7 @@ html:not([data-motion="reduced"]) .terminal-caret {
    position: relative;
    display: grid;
    overflow: hidden;
-   border: 1px solid var(--color-border);
+   border: 1px solid transparent;
    border-radius: 14px;
    touch-action: pan-y;
    user-select: none;
@@ -918,7 +918,7 @@ html:not([data-motion="reduced"]) .compare-slider:active .compare-knob {
    gap: 5px;
    min-height: 24px;
    padding: 2px 8px;
-   border: 1px solid rgb(255 255 255 / 0.1);
+   border: 1px solid transparent;
    border-radius: 6px;
    background: rgb(255 255 255 / 0.03);
    color: var(--color-text-secondary);
@@ -941,6 +941,6 @@ html:not([data-motion="reduced"]) .compare-slider:active .compare-knob {
 @media (hover: hover) and (pointer: fine) {
    .project-copy-link:hover {
       color: var(--color-text-primary);
-      border-color: rgb(255 255 255 / 0.2);
+      border-color: transparent;
    }
 }

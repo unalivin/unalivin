@@ -186,8 +186,8 @@ export interface SkillIcon {
    color: string;
 }
 
-const LAVENDER = "#ffd98c";
-const AWS_ORANGE = "#f6c56b";
+const LAVENDER = "#f0ece4";
+const AWS_ORANGE = "#e4dfd6";
 
 const SKILL_ICONS: Record<string, SkillIcon> = {
    Linux: { Icon: SiLinux, color: "#FCC624" },
@@ -239,7 +239,7 @@ const SKILL_ICONS: Record<string, SkillIcon> = {
    "Next.js": { Icon: SiNextdotjs, color: "#FFFFFF" },
    Astro: { Icon: SiAstro, color: "#FF5D01" },
    Vite: { Icon: SiVite, color: "#646CFF" },
-   "Tailwind CSS": { Icon: SiTailwindcss, color: "#fbe3ae" },
+   "Tailwind CSS": { Icon: SiTailwindcss, color: "#f5f2ec" },
    "shadcn/ui": { Icon: SiShadcnui, color: "#FFFFFF" },
    Motion: { Icon: SiFramer, color: "#F5F5F5" },
    "Three.js": { Icon: SiThreedotjs, color: "#FFFFFF" },

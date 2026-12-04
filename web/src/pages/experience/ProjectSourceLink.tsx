@@ -38,7 +38,7 @@ const ProjectSourceLink = ({
             marginTop: 10,
             padding: "5px 10px",
             borderRadius: 8,
-            border: `1px solid ${accentColor}40`,
+            border: "1px solid transparent",
             background: `${accentColor}12`,
             color: accentColor,
             fontFamily: MONO_FONT,

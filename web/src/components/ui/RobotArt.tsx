@@ -17,26 +17,26 @@ const RobotArt = ({ transparent = false }: { transparent?: boolean }) => {
       >
          <defs>
             <linearGradient id={head} x1="0" y1="0" x2="0.4" y2="1">
-               <stop offset="0" stopColor="#fbe3ae" />
-               <stop offset="1" stopColor="#f6c56b" />
+               <stop offset="0" stopColor="#f5f2ec" />
+               <stop offset="1" stopColor="#e4dfd6" />
             </linearGradient>
             <linearGradient id={ear} x1="0" y1="0" x2="1" y2="1">
-               <stop offset="0" stopColor="#ffd98c" />
-               <stop offset="1" stopColor="#b8893a" />
+               <stop offset="0" stopColor="#f0ece4" />
+               <stop offset="1" stopColor="#8f8a80" />
             </linearGradient>
             <linearGradient id={eye} x1="0" y1="0" x2="0" y2="1">
-               <stop offset="0" stopColor="#fff1d0" />
-               <stop offset="1" stopColor="#fbe3ae" />
+               <stop offset="0" stopColor="#faf8f4" />
+               <stop offset="1" stopColor="#f5f2ec" />
             </linearGradient>
             <radialGradient id={node} cx="0.4" cy="0.35" r="0.7">
-               <stop offset="0" stopColor="#fff1d0" />
-               <stop offset="1" stopColor="#f6c56b" />
+               <stop offset="0" stopColor="#faf8f4" />
+               <stop offset="1" stopColor="#e4dfd6" />
             </radialGradient>
          </defs>
          {!transparent && <rect width="100" height="100" fill="none" />}
          <path
             d="M50 26V15"
-            stroke="#ffd98c"
+            stroke="#f0ece4"
             strokeWidth="4.5"
             strokeLinecap="round"
          />
@@ -45,7 +45,7 @@ const RobotArt = ({ transparent = false }: { transparent?: boolean }) => {
             cx="50"
             cy="10"
             r="9"
-            fill="#f6c56b"
+            fill="#e4dfd6"
             opacity="0.25"
          />
          <circle cx="50" cy="10" r="6" fill={`url(#${node})`} />
@@ -114,13 +114,13 @@ const RobotArt = ({ transparent = false }: { transparent?: boolean }) => {
          </g>
          <path
             d="M43 70Q50 75 57 70"
-            stroke="#fbe3ae"
+            stroke="#f5f2ec"
             strokeWidth="2.8"
             strokeLinecap="round"
             fill="none"
          />
-         <circle cx="27" cy="68" r="3.2" fill="#f6c56b" opacity="0.55" />
-         <circle cx="73" cy="68" r="3.2" fill="#f6c56b" opacity="0.55" />
+         <circle cx="27" cy="68" r="3.2" fill="#e4dfd6" opacity="0.55" />
+         <circle cx="73" cy="68" r="3.2" fill="#e4dfd6" opacity="0.55" />
       </svg>
    );
 };

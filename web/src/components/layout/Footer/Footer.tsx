@@ -44,7 +44,6 @@ const Footer = () => {
    return (
       <footer
          ref={footerRef}
-         className="footer-fade"
          style={{
             position: "relative",
             borderTop: "1px solid rgb(var(--ch-white) / 0.06)",
@@ -74,7 +73,7 @@ const Footer = () => {
                      padding: "8px 16px",
                      borderRadius: 10,
                      background: "rgb(var(--ch-white) / 0.08)",
-                     border: "1px solid rgb(var(--ch-white) / 0.16)",
+                     border: "1px solid transparent",
                      fontFamily: MONO_FONT,
                      fontSize: 12,
                      color: TEXT_PRIMARY,

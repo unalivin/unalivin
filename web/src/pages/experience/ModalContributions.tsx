@@ -71,9 +71,6 @@ const ModalContributions = ({
                const bgBase = isAchievements
                   ? "rgb(var(--ch-amber) / 0.03)"
                   : "rgb(var(--ch-white) / 0.02)";
-               const borderBase = isAchievements
-                  ? "rgb(var(--ch-amber) / 0.08)"
-                  : "rgb(var(--ch-white) / 0.04)";
 
                return (
                   <div
@@ -85,7 +82,7 @@ const ModalContributions = ({
                         padding: "8px 12px",
                         borderRadius: 10,
                         background: bgBase,
-                        border: `1px solid ${borderBase}`,
+                        border: "1px solid transparent",
                      }}
                   >
                      <div

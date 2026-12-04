@@ -40,8 +40,10 @@ const useLiveNumbers = (username: string, enabled: boolean) => {
    useEffect(() => {
       if (!enabled) return;
       let on = true;
+      const controller = new AbortController();
       const prs = fetch(
          `https://api.github.com/search/issues?q=author:${encodeURIComponent(username)}+type:pr&per_page=1`,
+         { signal: controller.signal },
       )
          .then((r) => (r.ok ? r.json() : null))
          .then((j: { total_count?: number } | null) => j?.total_count ?? 0)
@@ -59,6 +61,7 @@ const useLiveNumbers = (username: string, enabled: boolean) => {
          .catch(() => undefined);
       return () => {
          on = false;
+         controller.abort();
       };
    }, [username, enabled]);
    return live;
