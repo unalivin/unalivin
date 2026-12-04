@@ -45,13 +45,15 @@ vi.mock("lenis/react", () => ({
    useLenis: () => undefined,
 }));
 
+const EMAIL_LINK = "Email: unalivin@proton.me";
+
 describe("navigation and persistent UI state", () => {
    it("keeps the contact link available when motion changes", async () => {
       render(<App />);
       fireEvent.click(screen.getByRole("button", { name: "Contact Me" }));
       const email = await screen.findByRole(
          "link",
-         { name: "Email me" },
+         { name: EMAIL_LINK },
          { timeout: 5000 },
       );
       expect(email.getAttribute("href")).toBe("mailto:unalivin@proton.me");
@@ -88,7 +90,7 @@ describe("navigation and persistent UI state", () => {
    it("loads and focuses a direct contact link after preceding sections mount", async () => {
       globalThis.history.replaceState(null, "", "/#contact");
       render(<App />);
-      await screen.findByRole("link", { name: "Email me" }, { timeout: 5000 });
+      await screen.findByRole("link", { name: EMAIL_LINK }, { timeout: 5000 });
       await waitFor(() =>
          expect(document.activeElement).toBe(
             document.getElementById("contact"),
@@ -109,7 +111,7 @@ describe("navigation and persistent UI state", () => {
       fireEvent.popState(window);
       const email = await screen.findByRole(
          "link",
-         { name: "Email me" },
+         { name: EMAIL_LINK },
          { timeout: 5000 },
       );
 
