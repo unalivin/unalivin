@@ -6,7 +6,13 @@ export const githubHeaders = (token) => ({
    ...(token ? { Authorization: `Bearer ${token}` } : {}),
 });
 
-export async function getJson(url, headers, signal) {
+export const FETCH_TIMEOUT_MS = 20_000;
+
+export async function getJson(
+   url,
+   headers,
+   signal = AbortSignal.timeout(FETCH_TIMEOUT_MS),
+) {
    const res = await fetch(url, { headers, signal });
    if (!res.ok) {
       const error = new Error(`GET ${url} -> ${res.status}`);

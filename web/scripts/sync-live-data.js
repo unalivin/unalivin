@@ -3,7 +3,12 @@
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { getJson, githubHeaders, latestRelease } from "./lib/github.js";
+import {
+   FETCH_TIMEOUT_MS,
+   getJson,
+   githubHeaders,
+   latestRelease,
+} from "./lib/github.js";
 import { mapPool } from "./lib/pool.js";
 import { writeJson } from "./lib/write-json.js";
 
@@ -12,10 +17,9 @@ const PROJECTS_PATH = resolve(__dirname, "../data/projects.json");
 const NEWS_PATH = resolve(__dirname, "../data/news.json");
 const ACHIEVEMENTS_PATH = resolve(__dirname, "../data/achievements.json");
 const GITHUB_USER = process.env.GITHUB_USER || "unalivin";
-const LEETCODE_USER = process.env.LEETCODE_USER || "unalivin";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const ME = GITHUB_USER.toLowerCase();
-const SKIP_DISCUSSION_OWNERS = new Set([ME, "mca-nitw"]);
+const SKIP_DISCUSSION_OWNERS = new Set([ME, "sonix-devs"]);
 const SKIP_PR_OWNERS = new Set(["sonix-devs"]);
 const CLOSED_PRS_COUNTED_FROM = "2026-12-01";
 const STAR_DRIFT = 0.05;
@@ -39,7 +43,7 @@ const cleanTitle = (title) =>
    Array.from(String(title ?? ""), (ch) => (isControl(ch) ? " " : ch))
       .join("")
       .replaceAll(DASHES, "-")
-      .replaceAll(/[[\]()<>]/g, "")
+      .replaceAll(/[[\]<>]/g, "")
       .replaceAll(/\s+/g, " ")
       .trim()
       .slice(0, 160)
@@ -55,9 +59,14 @@ async function ghGraphql(query, variables) {
       method: "POST",
       headers: { ...ghHeaders, "Content-Type": "application/json" },
       body: JSON.stringify({ query, variables }),
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
    });
+   if (!res.ok) throw new Error(`GraphQL -> ${res.status}`);
    const body = await res.json();
-   if (!res.ok || body.errors) throw new Error(`GraphQL -> ${res.status}`);
+   if (body.errors) {
+      const first = clean(body.errors[0]?.message ?? "unknown error");
+      throw new Error(`GraphQL -> ${res.status}: ${first}`);
+   }
    return body.data;
 }
 
@@ -94,6 +103,11 @@ function prNews(entry) {
 }
 
 function applyPrState(entry, live, ref) {
+   const title = cleanTitle(live.title);
+   if (title && title !== entry.title) {
+      note(`PR ${ref}: title -> ${title.slice(0, 60)}`);
+      entry.title = title;
+   }
    const status = liveStatus(live);
    const newlyMerged = status === "merged" && entry.status !== "merged";
    if (status !== entry.status) note(`PR ${ref}: ${entry.status} -> ${status}`);
@@ -221,10 +235,12 @@ async function syncPullRequests(prs) {
 
 const DISCUSSION = `query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){
   discussion(number:$n){ answer { author { login } } } } }`;
-const SEARCH = `query($q:String!,$c:String){ search(type:DISCUSSION, query:$q, first:50, after:$c){
-  pageInfo { hasNextPage endCursor }
-  nodes { ... on Discussion { number title url author { login } repository { nameWithOwner }
-          answer { author { login } createdAt } } } } }`;
+const MY_COMMENTS = `query($u:String!,$c:String){ user(login:$u){
+  repositoryDiscussionComments(first:50, after:$c){
+    pageInfo { hasNextPage endCursor }
+    nodes { createdAt replyTo { id }
+      discussion { number title url author { login } repository { nameWithOwner }
+        answer { author { login } createdAt } answerChosenAt } } } } }`;
 
 const discussionNumber = (url) =>
    Number(/discussions\/(\d+)/.exec(url || "")?.[1]);
@@ -232,6 +248,7 @@ const discussionKey = (repo, n) => `${repo.toLowerCase()}#${n}`;
 const answeredByMe = (d) => d?.answer?.author?.login?.toLowerCase() === ME;
 
 async function refreshKnownDiscussions(list) {
+   const changed = new Set();
    await mapPool(list, MAX_IN_FLIGHT, async (d) => {
       const [owner, repo] = d.repo.split("/");
       const n = discussionNumber(d.url);
@@ -243,136 +260,100 @@ async function refreshKnownDiscussions(list) {
          if (status !== d.status) {
             note(`discussion ${d.repo}#${n}: ${d.status} -> ${status}`);
             d.status = status;
+            changed.add(d);
          }
       } catch (err) {
          warn(`discussion ${d.url}`, err);
       }
    });
+   regroupDiscussions(list, changed);
 }
 
-async function searchCommented(cursor = null, found = []) {
-   const { search } = await ghGraphql(SEARCH, {
-      q: `commenter:${GITHUB_USER}`,
-      c: cursor,
-   });
-   found.push(...search.nodes.filter((n) => n?.repository));
-   return search.pageInfo.hasNextPage
-      ? searchCommented(search.pageInfo.endCursor, found)
+function regroupDiscussions(list, changed) {
+   const run = (status) => {
+      const members = list.filter((d) => d.status === status);
+      return [
+         ...members.filter((d) => !changed.has(d)),
+         ...members.filter((d) => changed.has(d)),
+      ];
+   };
+   const ordered = [...run("accepted"), ...run("helpful")];
+   if (ordered.every((d, i) => d === list[i])) return;
+   list.splice(0, list.length, ...ordered);
+   note("discussions regrouped: accepted, then helpful");
+}
+
+const acceptedAt = (discussion) =>
+   discussion.answerChosenAt ?? discussion.answer.createdAt;
+
+async function fetchMyComments(cursor = null, found = []) {
+   const data = await ghGraphql(MY_COMMENTS, { u: GITHUB_USER, c: cursor });
+   const page = data.user?.repositoryDiscussionComments;
+   if (!page) throw new Error("user comments not in the response");
+   found.push(...page.nodes.filter((n) => n?.discussion?.repository));
+   return page.pageInfo.hasNextPage
+      ? fetchMyComments(page.pageInfo.endCursor, found)
       : found;
 }
 
-function isNewAcceptedAnswer(node, known) {
-   const repo = node.repository.nameWithOwner;
+function isNewAnswer(comment, known) {
+   const { discussion } = comment;
+   const repo = discussion.repository.nameWithOwner;
    const owner = repo.split("/")[0].toLowerCase();
-   const selfAsked = node.author?.login?.toLowerCase() === ME;
+   const selfAsked = discussion.author?.login?.toLowerCase() === ME;
    return (
-      answeredByMe(node) &&
+      !comment.replyTo &&
       !selfAsked &&
       !SKIP_DISCUSSION_OWNERS.has(owner) &&
-      !known.has(discussionKey(repo, node.number))
+      !known.has(discussionKey(repo, discussion.number))
    );
 }
 
-async function addNewAcceptedDiscussions(list) {
+const answerDate = (comment) =>
+   answeredByMe(comment.discussion)
+      ? acceptedAt(comment.discussion)
+      : comment.createdAt;
+
+async function addNewAnswers(list) {
    const known = new Set(
       list.map((d) => discussionKey(d.repo, discussionNumber(d.url))),
    );
-   let nodes;
+   let comments;
    try {
-      nodes = await searchCommented();
+      comments = await fetchMyComments();
    } catch (err) {
-      warn("discussion search", err);
+      warn("discussion answers", err);
       return;
    }
-   for (const node of nodes.filter((n) => isNewAcceptedAnswer(n, known))) {
-      const repo = node.repository.nameWithOwner;
-      const title = cleanTitle(node.title);
+   const fresh = comments
+      .filter((comment) => isNewAnswer(comment, known))
+      .sort((a, b) => answerDate(a).localeCompare(answerDate(b)));
+   for (const comment of fresh) {
+      const { discussion } = comment;
+      const repo = discussion.repository.nameWithOwner;
+      const key = discussionKey(repo, discussion.number);
+      if (known.has(key)) continue;
+      known.add(key);
+      const status = answeredByMe(discussion) ? "accepted" : "helpful";
+      const title = cleanTitle(discussion.title);
+      const entry = { repo, title, url: discussion.url, status };
       const firstHelpful = list.findIndex((d) => d.status !== "accepted");
-      list.splice(firstHelpful === -1 ? list.length : firstHelpful, 0, {
-         repo,
-         title,
-         url: node.url,
-         status: "accepted",
-      });
-      known.add(discussionKey(repo, node.number));
-      addNews({
-         date: node.answer.createdAt.slice(0, 10),
-         type: "community",
-         text: `Accepted answer on ${repo}: ${title}`.slice(0, 159),
-         link: node.url,
-         impact: "minor",
-      });
-      note(`discussion added: ${repo}#${node.number} (accepted)`);
+      const at =
+         status === "accepted" && firstHelpful !== -1
+            ? firstHelpful
+            : list.length;
+      list.splice(at, 0, entry);
+      if (status === "accepted") {
+         addNews({
+            date: acceptedAt(discussion).slice(0, 10),
+            type: "community",
+            text: `Accepted answer on ${repo}: ${title}`.slice(0, 159),
+            link: discussion.url,
+            impact: "minor",
+         });
+      }
+      note(`discussion added: ${repo}#${discussion.number} (${status})`);
    }
-}
-
-const LEETCODE = `query($u:String!){
-  matchedUser(username:$u){ submitStatsGlobal { acSubmissionNum { difficulty count } } userCalendar { submissionCalendar } }
-  userContestRanking(username:$u){ attendedContestsCount topPercentage badge { name } }
-  userContestRankingHistory(username:$u){ attended rating ranking contest { startTime } } }`;
-
-const displayRating = (rating) => Math.round(rating);
-
-function submissionWeeks(calendar) {
-   if (!calendar?.submissionCalendar) return null;
-   let days;
-   try {
-      days = JSON.parse(calendar.submissionCalendar);
-   } catch {
-      return null;
-   }
-   const weeks = new Array(52).fill(0);
-   const now = Date.now() / 1000;
-   for (const [ts, count] of Object.entries(days)) {
-      const age = Math.floor((now - Number(ts)) / (7 * 86400));
-      if (age >= 0 && age < 52) weeks[51 - age] += Number(count) || 0;
-   }
-   return weeks;
-}
-
-function leetcodeFields(data, fallbackBadge) {
-   if (!data?.matchedUser?.submitStatsGlobal?.acSubmissionNum)
-      throw new Error("missing profile response");
-   const solved = Object.fromEntries(
-      data.matchedUser.submitStatsGlobal.acSubmissionNum.map((x) => [
-         x.difficulty,
-         x.count,
-      ]),
-   );
-   const ranking = data.userContestRanking;
-   const attended = (data.userContestRankingHistory ?? []).filter(
-      (x) => x.attended,
-   );
-   const history = attended
-      .map((x) => [
-         new Date(x.contest.startTime * 1000).toISOString().slice(0, 10),
-         displayRating(x.rating),
-      ])
-      .sort((a, b) => a[0].localeCompare(b[0]));
-   const weeks = submissionWeeks(data.matchedUser.userCalendar);
-   return {
-      problems_solved: String(solved.All ?? 0),
-      hard_solved: String(solved.Hard ?? 0),
-      contests: String(ranking?.attendedContestsCount ?? 0),
-      best_rating: history.length
-         ? String(Math.max(...history.map(([, rating]) => rating)))
-         : "",
-      best_contest_rank: attended.length
-         ? String(Math.min(...attended.map((x) => x.ranking)))
-         : "",
-      badge: ranking?.badge?.name ?? fallbackBadge ?? "",
-      top_percentage:
-         ranking?.topPercentage != null
-            ? `${ranking.topPercentage.toFixed(1)}%`
-            : "",
-      solved_by_difficulty: {
-         easy: solved.Easy ?? 0,
-         medium: solved.Medium ?? 0,
-         hard: solved.Hard ?? 0,
-      },
-      rating_history: history,
-      ...(weeks ? { submission_weeks: weeks } : {}),
-   };
 }
 
 const describe = (value) =>
@@ -387,28 +368,6 @@ function applyFields(target, fields, label) {
       changed = true;
    }
    return changed;
-}
-
-async function syncLeetcode(lc) {
-   try {
-      const res = await fetch("https://leetcode.com/graphql", {
-         method: "POST",
-         headers: {
-            "Content-Type": "application/json",
-            Referer: "https://leetcode.com",
-            "User-Agent": "portfolio-sync",
-         },
-         body: JSON.stringify({
-            query: LEETCODE,
-            variables: { u: LEETCODE_USER },
-         }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const { data } = await res.json();
-      applyFields(lc, leetcodeFields(data, lc.badge), "leetcode");
-   } catch (err) {
-      warn("LeetCode", err);
-   }
 }
 
 const GH_REPOS = `repositories(ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,first:100,after:$c){
@@ -622,7 +581,7 @@ projects.community_discussions ??= [];
 await discoverPullRequests(projects.open_source_contributions);
 await syncPullRequests(projects.open_source_contributions);
 await refreshKnownDiscussions(projects.community_discussions);
-await addNewAcceptedDiscussions(projects.community_discussions);
+await addNewAnswers(projects.community_discussions);
 await syncProjectVersions(
    [
       "featured_projects",
@@ -632,17 +591,11 @@ await syncProjectVersions(
    ].flatMap((group) => projects[group] || []),
 );
 achievements.coding_platform_stats ??= {};
-achievements.coding_platform_stats.leetcode ??= {
-   username: LEETCODE_USER,
-   url: `https://leetcode.com/u/${LEETCODE_USER}/`,
-};
+delete achievements.coding_platform_stats.leetcode;
 achievements.coding_platform_stats.github ??= {
    username: GITHUB_USER,
    url: `https://github.com/${GITHUB_USER}`,
 };
-if (achievements.coding_platform_stats?.leetcode) {
-   await syncLeetcode(achievements.coding_platform_stats.leetcode);
-}
 if (achievements.coding_platform_stats?.github) {
    await syncGithubStats(achievements.coding_platform_stats.github);
 }
