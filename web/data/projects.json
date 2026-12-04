@@ -7,14 +7,14 @@
    "open_source_contributions": [
       {
          "repo": "Valenced/valenced-community-plugins",
-         "stars": 34,
+         "stars": 36,
          "title": "feat(plugins): add Fix Images Quality",
          "url": "https://github.com/Valenced/valenced-community-plugins/pull/53",
          "status": "open"
       },
       {
          "repo": "Valenced/valenced-community-plugins",
-         "stars": 34,
+         "stars": 36,
          "title": "fix(plugins/read-all-notifications): correct long-press and drag targeting",
          "url": "https://github.com/Valenced/valenced-community-plugins/pull/49",
          "status": "merged",
@@ -22,7 +22,7 @@
       },
       {
          "repo": "Valenced/valenced-community-plugins",
-         "stars": 34,
+         "stars": 36,
          "title": "feat(plugins): add Read All Notifications",
          "url": "https://github.com/Valenced/valenced-community-plugins/pull/43",
          "status": "merged",
@@ -30,7 +30,7 @@
       },
       {
          "repo": "Valenced/valenced-community-plugins",
-         "stars": 34,
+         "stars": 36,
          "title": "fix(plugins/read-all-notifications): render button under favourites or DMs",
          "url": "https://github.com/Valenced/valenced-community-plugins/pull/65",
          "status": "merged",
