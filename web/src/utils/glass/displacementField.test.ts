@@ -27,11 +27,13 @@ describe("buildDisplacementField", () => {
       expect(channels(field, 150, 197).y).toBeLessThan(95);
    });
 
-   it("never shifts more than half of the filter scale", () => {
+   it("fills every pixel opaque and uses a usable scale", () => {
       expect(field.scale).toBeGreaterThan(1);
+      let opaque = 0;
       for (let i = 0; i < field.data.length; i += 4) {
-         expect(field.data[i + 3]).toBe(255);
+         if (field.data[i + 3] === 255) opaque += 1;
       }
+      expect(opaque).toBe(field.width * field.height);
    });
 });
 

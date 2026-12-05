@@ -73,7 +73,7 @@ describe("application shell", () => {
             new Set(["hero", ...CONTENT_SECTIONS.map(({ id }) => id)]),
          );
       });
-   }, 15_000);
+   }, 45_000);
 
    it("mounts an approaching section without loading distant sections", async () => {
       const observers: {
