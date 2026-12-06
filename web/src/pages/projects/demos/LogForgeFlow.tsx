@@ -18,7 +18,7 @@ import "./logforge-flow.css";
 
 const COPY = getLogForgeDemoCopy();
 const STAGES = COPY.stages;
-const STEP_MS = 3500;
+const STEP_MS = 2500;
 const IDLE_MS = 4000;
 const IN_VIEW = { amount: 0.5 } as const;
 
