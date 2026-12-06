@@ -1,5 +1,12 @@
 [
    {
+      "date": "2026-12-06",
+      "type": "community",
+      "text": "Accepted answer on community/community: Unable to Connect to Apple Account in Security Settings",
+      "link": "https://github.com/orgs/community/discussions/214883",
+      "impact": "minor"
+   },
+   {
       "date": "2026-12-03",
       "type": "oss",
       "text": "Merged into Valenced/valenced-community-plugins: fixplugins/read-all-notifications: render button under favourites or DMs",

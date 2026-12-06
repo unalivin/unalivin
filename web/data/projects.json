@@ -89,6 +89,12 @@
       },
       {
          "repo": "community/community",
+         "title": "Unable to Connect to Apple Account in Security Settings",
+         "url": "https://github.com/orgs/community/discussions/214883",
+         "status": "accepted"
+      },
+      {
+         "repo": "community/community",
          "title": "GitHub-hosted Ubuntu runner unexpectedly shuts down during npm install (exit 143, always() step skipped)",
          "url": "https://github.com/orgs/community/discussions/211222",
          "status": "helpful"
@@ -283,6 +289,36 @@
          "repo": "community/community",
          "title": "GitHub Actions jobs blocked by account usage cap despite available budget",
          "url": "https://github.com/orgs/community/discussions/214020",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "200+ GitHub contributions disappeared after removing and re-adding my verified email address",
+         "url": "https://github.com/orgs/community/discussions/214870",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "لدي مشكلة واريد حلها في اسرع وقت",
+         "url": "https://github.com/orgs/community/discussions/214876",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Secret Protection being billed while turned off",
+         "url": "https://github.com/orgs/community/discussions/214405",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "GitHub Actions workflow stuck in queued state and impossible to cancel",
+         "url": "https://github.com/orgs/community/discussions/214549",
+         "status": "helpful"
+      },
+      {
+         "repo": "community/community",
+         "title": "Pull Shark and Pair Extraordinaire Achievement Tiers Not Updating Despite Merged Pull Requests",
+         "url": "https://github.com/orgs/community/discussions/214885",
          "status": "helpful"
       }
    ],
