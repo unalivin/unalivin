@@ -38,6 +38,7 @@ const AmongUsScene = lazy(() => import("./AmongUsScene"));
 const StudyHubScene = lazy(() => import("./StudyHubScene"));
 const LibraryScene = lazy(() => import("./LibraryScene"));
 const CostScene = lazy(() => import("./CostScene"));
+const LogForgeScene = lazy(() => import("./LogForgeScene"));
 
 type ProjectCover = {
    Scene: SceneComponent;
@@ -48,6 +49,7 @@ const COVER_BY_ID: Record<number, ProjectCover> = {
    49: { Scene: MlopsScene },
    52: { Scene: GovernanceScene },
    61: { Scene: AgentCoreScene },
+   62: { Scene: LogForgeScene },
    50: { Scene: GraphScene },
    44: { Scene: GalleryScene },
    37: { Scene: ExtensionScene },

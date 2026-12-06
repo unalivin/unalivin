@@ -97,12 +97,14 @@
       },
       "card": {
          "spotlight": "Spotlight",
-         "evidence_label": "Project status and evidence"
+         "evidence_label": "Project status and evidence",
+         "wip": "WIP"
       },
       "project_status": {
          "active": "Active",
          "beta": "Beta",
-         "complete": "Complete"
+         "complete": "Complete",
+         "wip": "In development"
       },
       "evidence": {
          "aws": "Published on aws-samples",
@@ -126,9 +128,14 @@
          "link_copied": "Link copied",
          "copy_failed": "Copy failed",
          "demos": {
+            "13": "How the cutover works",
             "49": "How it works",
             "52": "How it runs",
-            "13": "How the cutover works"
+            "62": "How it works"
+         },
+         "wip": {
+            "title": "Work in progress",
+            "body": "This project is in active development and has no stable release yet. Interfaces and behaviour can still change, and some of what is described here may not be finished."
          }
       },
       "open_source_digest": {

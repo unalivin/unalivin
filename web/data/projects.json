@@ -1,6 +1,41 @@
 {
    "spotlight_project_id": null,
-   "featured_projects": [],
+   "featured_projects": [
+      {
+         "id": 62,
+         "title": "LogForge-SIEM",
+         "description": "A local-first SIEM that lives in one SQLite file. It reads syslog, JSON, CEF, LEEF, key=value and web access logs, strips secrets before anything is written to disk, correlates events with six kinds of detection rule and turns alerts into cases with a tamper-evident audit trail. A desktop GUI, a terminal UI and a command line all work on the same database.",
+         "date": "December 2026",
+         "status": "wip",
+         "version": "0.1.0-dev",
+         "tools_tech": ["Rust", "SQLite", "FTS5", "clap", "winit"],
+         "features": [
+            "Seven parsers behind format detection: RFC 3164, RFC 5424, JSON lines, CEF, LEEF, web access logs and key=value, each line kept with its original text",
+            "File tail, loopback syslog and HTTP JSON intake feeding a bounded queue, with the file offset saved only after the batch is committed",
+            "Secrets, tokens, private keys and Luhn-valid card numbers are redacted before storage, and identical events in a time bucket are merged into a counter",
+            "Six detection rule types: threshold, sequence, rate change, first seen, absence and distinct count, with window state saved so a restart loses nothing",
+            "A starter rule pack mapped to MITRE ATT&CK techniques, for example SSH brute force by source IP",
+            "A query language compiled to parameterized SQL over an FTS5 full-text index",
+            "Alerts merged per rule and key, then acknowledged, linked to cases with notes and tasks, and exported as Markdown or HTML reports",
+            "A SHA-256 hash chain over the audit log, checked with the audit verify command",
+            "One service layer behind the desktop GUI, the terminal UI and the CLI, so all three show the same data"
+         ],
+         "github": "https://github.com/Sonix-Devs/logforge-siem",
+         "live": "#",
+         "team": "Sonix-Devs",
+         "case_study": {
+            "problem": "Small teams and home labs want to search logs and get alerted on attacks, but the usual options are a heavy stack to run or a hosted service that takes the logs away.",
+            "built": "A single Rust workspace that ingests, parses, redacts, stores, detects and reports from one SQLite database, with no server process and no log data leaving the machine.",
+            "decisions": [
+               "Redaction runs in the parser, before the insert, so a secret never reaches the database or the full-text index.",
+               "File offsets are written in the same commit as the events they cover, so a crash cannot skip or duplicate lines.",
+               "Detection state is persisted per rule, which keeps a half-filled window alive across a restart.",
+               "The GUI, the terminal UI and the CLI call one service layer instead of each talking to the database."
+            ],
+            "outcome": "In development and not released yet. The pipeline, rule engine, case workflow and all three front ends exist in the repository; the rule library, the interface and the documentation are still being worked on."
+         }
+      }
+   ],
    "collaborative_projects": [],
    "other_projects": [],
    "community_projects": [],
@@ -441,6 +476,147 @@
                   {
                      "kind": "note",
                      "text": "Details to follow."
+                  }
+               ]
+            }
+         ]
+      },
+      "62": {
+         "summary": "The path of one log line through LogForge-SIEM, from intake to an alert in a case",
+         "stage_label": "Pipeline stages",
+         "footnote": "Synthetic example lines from the documentation range 203.0.113.0/24. No real data is shown.",
+         "stages": [
+            {
+               "id": "ingest",
+               "title": "Ingest",
+               "caption": "A file tail, a loopback syslog listener or an HTTP JSON endpoint hands each line to a bounded queue. When the queue is full the default policy makes the reader wait, so no line is lost.",
+               "lines": [
+                  {
+                     "kind": "note",
+                     "text": "source: auth.log, file tail"
+                  },
+                  {
+                     "kind": "in",
+                     "text": "Dec  5 03:14:07 srv04 sshd[2211]: Failed password for root from 203.0.113.9 port 41822 ssh2"
+                  },
+                  {
+                     "kind": "note",
+                     "text": "queue 1 / 8192, policy block_reader"
+                  }
+               ]
+            },
+            {
+               "id": "parse",
+               "title": "Parse",
+               "caption": "The format is detected from the line itself with a confidence score, then the line becomes one normalized event. The timestamp is stored in UTC and the original text is kept next to the parsed fields.",
+               "lines": [
+                  {
+                     "kind": "note",
+                     "text": "format: rfc3164"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "host=srv04 process=sshd user=root"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "src_ip=203.0.113.9 src_port=41822"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "action=ssh_login outcome=failure severity=medium"
+                  }
+               ]
+            },
+            {
+               "id": "protect",
+               "title": "Protect",
+               "caption": "Secrets are removed before anything reaches disk: key and password assignments, bearer tokens, private keys and card numbers that pass a Luhn check. Identical events inside one time bucket are merged into a counter instead of a new row.",
+               "lines": [
+                  {
+                     "kind": "note",
+                     "text": "a different line, this one carries a secret"
+                  },
+                  {
+                     "kind": "in",
+                     "text": "user=amy action=login password=hunter2"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "user=amy action=login password=[REDACTED:SECRET]"
+                  },
+                  {
+                     "kind": "note",
+                     "text": "same hash inside a 60 s bucket: duplicate_count + 1"
+                  }
+               ]
+            },
+            {
+               "id": "store",
+               "title": "Store",
+               "caption": "One transaction writes the batch into SQLite in WAL mode. Triggers keep the FTS5 full-text index in step with the events table, and the file offset is saved only after the commit, so a restart neither re-reads nor skips lines.",
+               "lines": [
+                  {
+                     "kind": "out",
+                     "text": "INSERT INTO events ... (parameterized)"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "events_fts updated by trigger"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "source offset saved after COMMIT"
+                  },
+                  {
+                     "kind": "note",
+                     "text": "journal_mode = WAL, one database file"
+                  }
+               ]
+            },
+            {
+               "id": "detect",
+               "title": "Detect",
+               "caption": "Every stored event goes through the rule engine. Window state is saved to the rule_state table, so a restart in the middle of a window loses nothing.",
+               "lines": [
+                  {
+                     "kind": "note",
+                     "text": "rule: SSH Brute Force by Source IP (threshold, T1110)"
+                  },
+                  {
+                     "kind": "in",
+                     "text": "action:ssh_login AND outcome:failure"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "group_key src_ip=203.0.113.9"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "5 matches in 120 s: rule fires"
+                  }
+               ]
+            },
+            {
+               "id": "respond",
+               "title": "Respond",
+               "caption": "The alert is merged per rule and key inside a suppression window. An analyst acknowledges it, links it to a case with notes and tasks, and exports a report. Every state change adds a row to the audit hash chain.",
+               "lines": [
+                  {
+                     "kind": "out",
+                     "text": "alert: high, SSH Brute Force by Source IP, 5 events"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "case: alert linked, notes, tasks, timeline"
+                  },
+                  {
+                     "kind": "out",
+                     "text": "row_hash = SHA-256(id | created_at | actor | action | summary | prev_hash)"
+                  },
+                  {
+                     "kind": "note",
+                     "text": "logforge audit verify checks the chain"
                   }
                ]
             }

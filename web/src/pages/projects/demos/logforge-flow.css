@@ -1,0 +1,203 @@
+.lf-flow {
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+}
+
+.lf-rail {
+   position: relative;
+   display: grid;
+   grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.lf-track {
+   position: absolute;
+   top: 17px;
+   right: calc(100% / 12);
+   left: calc(100% / 12);
+   height: 2px;
+   border-radius: 1px;
+   background: rgb(var(--ch-white) / 0.08);
+}
+
+.lf-track-fill {
+   display: block;
+   width: 100%;
+   height: 100%;
+   border-radius: inherit;
+   background: var(--lf-accent);
+   transform-origin: left center;
+   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lf-step {
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   align-items: center;
+   min-width: 0;
+   padding: 0 2px;
+   border: 0;
+   background: none;
+   color: var(--color-text-muted);
+   cursor: pointer;
+   transition: color 0.2s ease;
+}
+
+.lf-step:focus-visible {
+   outline: 2px solid var(--color-accent-cyan);
+   outline-offset: 2px;
+   border-radius: 10px;
+}
+
+.lf-step-icon {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 36px;
+   height: 36px;
+   border-radius: 12px;
+   background: var(--color-bg-tertiary);
+   transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+}
+
+.lf-step[data-done] {
+   color: var(--color-text-secondary);
+}
+
+.lf-step[data-done] .lf-step-icon {
+   background: color-mix(
+      in srgb,
+      var(--lf-accent) 16%,
+      var(--color-bg-tertiary)
+   );
+}
+
+.lf-step[data-active] {
+   color: var(--color-text-primary);
+}
+
+.lf-step[data-active] .lf-step-icon {
+   background: var(--lf-accent);
+   color: #121211;
+   transform: scale(1.08);
+}
+
+.lf-step-label {
+   max-width: 100%;
+   overflow: hidden;
+   font-family: var(--font-mono);
+   font-size: 10px;
+   letter-spacing: 0.02em;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.lf-detail {
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   padding: 14px;
+   border-radius: 14px;
+   background: rgb(var(--ch-white) / 0.03);
+}
+
+.lf-caption {
+   color: var(--color-text-secondary);
+   font-size: 13px;
+   line-height: 1.65;
+}
+
+.lf-lines {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   padding: 12px;
+   border-radius: 10px;
+   background: rgb(0 0 0 / 0.4);
+   list-style: none;
+}
+
+.lf-line {
+   display: flex;
+   gap: 8px;
+   align-items: baseline;
+   font-family: var(--font-mono);
+   font-size: 12px;
+   line-height: 1.55;
+}
+
+.lf-line code {
+   min-width: 0;
+   font: inherit;
+   overflow-wrap: anywhere;
+}
+
+.lf-marker::before {
+   display: inline-block;
+   width: 1.2em;
+   flex-shrink: 0;
+   color: var(--lf-accent);
+}
+
+.lf-line--in {
+   color: var(--color-text-primary);
+}
+
+.lf-line--in .lf-marker::before {
+   content: ">";
+}
+
+.lf-line--out {
+   color: var(--color-text-secondary);
+}
+
+.lf-line--out .lf-marker::before {
+   content: "=";
+}
+
+.lf-line--note {
+   color: var(--color-text-muted);
+}
+
+.lf-line--note .lf-marker::before {
+   content: "#";
+   color: var(--color-text-muted);
+}
+
+.lf-footnote {
+   color: var(--color-text-muted);
+   font-size: 11px;
+}
+
+html:not([data-motion="reduced"]) .lf-detail {
+   animation: lf-rise 0.35s ease both;
+}
+
+html:not([data-motion="reduced"]) .lf-line {
+   animation: lf-rise 0.4s ease both;
+   animation-delay: calc(var(--lf-i) * 90ms + 120ms);
+}
+
+@keyframes lf-rise {
+   from {
+      opacity: 0;
+      transform: translateY(6px);
+   }
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+
+@media (pointer: coarse) {
+   .lf-step::before {
+      content: "";
+      position: absolute;
+      inset: -4px 0;
+   }
+}

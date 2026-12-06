@@ -944,3 +944,72 @@ html:not([data-motion="reduced"]) .compare-slider:active .compare-knob {
       border-color: transparent;
    }
 }
+
+.project-wip-tag {
+   display: inline-block;
+   margin-left: 10px;
+   padding: 2px 8px;
+   border-radius: 999px;
+   background: rgb(180 167 230 / 0.16);
+   color: #c4b9ee;
+   font-family: var(--font-mono);
+   font-size: 0.5em;
+   font-weight: 600;
+   letter-spacing: 0.08em;
+   line-height: 1.5;
+   vertical-align: middle;
+   white-space: nowrap;
+}
+
+#project-modal-title + .project-wip-tag {
+   flex-shrink: 0;
+   margin-left: 0;
+   font-size: 11px;
+}
+
+.evidence-badge--status-wip {
+   --evidence-tint: #b4a7e6;
+}
+
+.evidence-badge--status-wip .evidence-dot {
+   background: transparent;
+   box-shadow: inset 0 0 0 1px var(--evidence-tint);
+}
+
+.project-wip-notice {
+   display: flex;
+   gap: 12px;
+   align-items: flex-start;
+   padding: 14px 16px;
+   border-radius: 14px;
+   background: rgb(180 167 230 / 0.1);
+}
+
+.project-wip-notice-icon {
+   display: inline-flex;
+   flex-shrink: 0;
+   align-items: center;
+   justify-content: center;
+   width: 32px;
+   height: 32px;
+   border-radius: 10px;
+   background: rgb(180 167 230 / 0.18);
+   color: #c4b9ee;
+}
+
+.project-wip-notice-text {
+   min-width: 0;
+}
+
+.project-wip-notice-title {
+   margin-bottom: 2px;
+   color: #c4b9ee;
+   font-size: 13px;
+   font-weight: 600;
+}
+
+.project-wip-notice-body {
+   color: var(--color-text-secondary);
+   font-size: 13px;
+   line-height: 1.6;
+}

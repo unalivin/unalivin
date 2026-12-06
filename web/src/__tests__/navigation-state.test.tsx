@@ -74,7 +74,7 @@ describe("navigation and persistent UI state", () => {
       );
       const all = await screen.findByRole(
          "button",
-         { name: /^All \(\d+ projects\)$/ },
+         { name: /^All \(\d+ projects?\)$/ },
          { timeout: 5000 },
       );
       fireEvent.click(all);

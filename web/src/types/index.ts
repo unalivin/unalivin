@@ -232,7 +232,7 @@ export interface StatsCopy {
    platforms: PlatformsCopy;
 }
 
-export type ProjectStatus = "active" | "beta" | "complete";
+export type ProjectStatus = "active" | "beta" | "wip" | "complete";
 
 export type ProjectFilter =
    "All" | "Featured" | "Community" | "Collab" | "Others";
@@ -333,10 +333,35 @@ export interface BlueGreenDemoCopy {
    after: BlueGreenPanelCopy;
 }
 
+export type LogForgeStageId =
+   "ingest" | "parse" | "protect" | "store" | "detect" | "respond";
+
+export type LogForgeLineKind = "in" | "out" | "note";
+
+export interface LogForgeLine {
+   kind: LogForgeLineKind;
+   text: string;
+}
+
+export interface LogForgeStageCopy {
+   id: LogForgeStageId;
+   title: string;
+   caption: string;
+   lines: LogForgeLine[];
+}
+
+export interface LogForgeDemoCopy {
+   summary: string;
+   stage_label: string;
+   footnote: string;
+   stages: LogForgeStageCopy[];
+}
+
 export interface ProjectDemosCopy {
    "13": BlueGreenDemoCopy;
    "49": PipelineDemoCopy;
    "52": TerminalDemoCopy;
+   "62": LogForgeDemoCopy;
 }
 
 export type NewsType =
@@ -434,6 +459,7 @@ interface ProjectModalCopy {
    copy_link: string;
    link_copied: string;
    copy_failed: string;
+   wip: { title: string; body: string };
    demos: Record<string, string>;
 }
 
@@ -492,7 +518,7 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
       };
       search: ProjectSearchCopy;
       filters: Record<ProjectFilter, string>;
-      card: { spotlight: string; evidence_label: string };
+      card: { spotlight: string; evidence_label: string; wip: string };
       project_status: Record<ProjectStatus, string>;
       evidence: { aws: string; live: string; source: string };
       open_source: Record<

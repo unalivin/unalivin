@@ -15,11 +15,13 @@ interface ProjectDemo {
 const PipelineBeams = lazy(() => import("./PipelineBeams"));
 const TerminalDemo = lazy(() => import("./TerminalDemo"));
 const BlueGreenCompare = lazy(() => import("./BlueGreenCompare"));
+const LogForgeFlow = lazy(() => import("./LogForgeFlow"));
 
 const DEMO_BY_ID: Record<number, ComponentType<ProjectDemoProps>> = {
    49: PipelineBeams,
    52: TerminalDemo,
    13: BlueGreenCompare,
+   62: LogForgeFlow,
 };
 
 const DEMO_LABELS = getSectionCopy("projects").modal.demos;

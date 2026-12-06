@@ -3,6 +3,7 @@ import { getEvidence, STATUS_LABEL } from "@utils/projectEvidence";
 import { getSectionCopy } from "@data/sections";
 import type { Project } from "@/types";
 import { filterLabel, type ProjectWithCategory } from "./projectConstants";
+import { WipTag } from "./ProjectWip";
 
 const COPY = getSectionCopy("projects").card;
 
@@ -74,7 +75,10 @@ const ProjectCardHeader = ({
          </span>
          <span>{data.date}</span>
       </div>
-      <h3 className="project-card-title">{data.title}</h3>
+      <h3 className="project-card-title">
+         {data.title}
+         {data.status === "wip" && <WipTag />}
+      </h3>
       <EvidenceBadges project={data} className="project-card-evidence" />
       {(isCollab || isFeatured) && data.team && (
          <span className="project-card-team">

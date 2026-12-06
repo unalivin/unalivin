@@ -480,8 +480,8 @@ const SECTION_EXTRAS = {
          filter_count_one: ["filter", "count"],
          filter_count_many: ["filter", "count"],
       },
-      card: { spotlight: [], evidence_label: [] },
-      project_status: { active: [], beta: [], complete: [] },
+      card: { spotlight: [], evidence_label: [], wip: [] },
+      project_status: { active: [], beta: [], wip: [], complete: [] },
       evidence: { aws: [], live: [], source: [] },
       open_source: {
          merged: [],
@@ -508,6 +508,7 @@ const SECTION_EXTRAS = {
          copy_link: [],
          link_copied: [],
          copy_failed: [],
+         wip: { title: [], body: [] },
       },
    },
    achievements: {
@@ -662,6 +663,45 @@ if (terminalDemo) {
             const linePath = `${scriptPath}.lines[${lineIndex}]`;
             if (!TERMINAL_LINE_KINDS.has(line?.kind)) {
                fail(`${linePath}.kind`, 'must be "cmd", "out" or "note"');
+            }
+            requireString(line?.text, `${linePath}.text`);
+         }
+      }
+   }
+}
+
+const LOGFORGE_STAGE_IDS = [
+   "ingest",
+   "parse",
+   "protect",
+   "store",
+   "detect",
+   "respond",
+];
+const LOGFORGE_LINE_KINDS = new Set(["in", "out", "note"]);
+const logForgeDemo = demoAt("62");
+if (logForgeDemo) {
+   const path = "projects.demos.62";
+   for (const field of ["summary", "stage_label", "footnote"]) {
+      requireString(logForgeDemo[field], `${path}.${field}`);
+   }
+   if (requireArray(logForgeDemo.stages, `${path}.stages`)) {
+      const ids = logForgeDemo.stages.map((stage) => stage?.id);
+      if (ids.join() !== LOGFORGE_STAGE_IDS.join()) {
+         fail(
+            `${path}.stages`,
+            `must list ${LOGFORGE_STAGE_IDS.join(", ")} in that order`,
+         );
+      }
+      for (const [index, stage] of logForgeDemo.stages.entries()) {
+         const stagePath = `${path}.stages[${index}]`;
+         requireString(stage?.title, `${stagePath}.title`);
+         requireString(stage?.caption, `${stagePath}.caption`);
+         if (!requireArray(stage?.lines, `${stagePath}.lines`)) continue;
+         for (const [lineIndex, line] of stage.lines.entries()) {
+            const linePath = `${stagePath}.lines[${lineIndex}]`;
+            if (!LOGFORGE_LINE_KINDS.has(line?.kind)) {
+               fail(`${linePath}.kind`, 'must be "in", "out" or "note"');
             }
             requireString(line?.text, `${linePath}.text`);
          }
@@ -1055,8 +1095,8 @@ if (Array.isArray(services)) {
    }
 }
 
-const PROJECT_STATUSES = new Set(["active", "beta", "complete"]);
-const SEMVER = /^\d+\.\d+\.\d+$/;
+const PROJECT_STATUSES = new Set(["active", "beta", "wip", "complete"]);
+const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const PROJECT_DATE =
    /^(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/;
 const projectSlug = (title) =>
@@ -1067,10 +1107,10 @@ const projectSlug = (title) =>
 
 function checkStatus(project, path) {
    if (!PROJECT_STATUSES.has(project?.status)) {
-      fail(`${path}.status`, "must be active, beta, or complete");
+      fail(`${path}.status`, "must be active, beta, wip, or complete");
    }
    if (project?.version !== undefined && !SEMVER.test(project.version)) {
-      fail(`${path}.version`, "must be a bare semver like 2.28.1");
+      fail(`${path}.version`, "must be a bare semver like 2.28.1 or 0.1.0-dev");
    }
 }
 
