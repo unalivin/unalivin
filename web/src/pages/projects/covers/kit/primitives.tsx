@@ -32,7 +32,28 @@ interface ShellProps {
    texture: CSSProperties;
    stage: ReactNode;
    children?: ReactNode;
+   fit?: "stretch" | "contain";
+   flush?: boolean;
 }
+
+const framed: CSSProperties = {
+   position: "absolute",
+   inset: 0,
+   display: "flex",
+   alignItems: "center",
+   justifyContent: "center",
+   overflow: "hidden",
+};
+
+const fitted: CSSProperties = {
+   position: "relative",
+   width: "100%",
+   height: "auto",
+   aspectRatio: `${STAGE_W} / ${STAGE_H}`,
+   maxHeight: "100%",
+};
+
+const inner: CSSProperties = { position: "absolute", inset: 0 };
 
 export const Shell = ({
    tint,
@@ -40,8 +61,13 @@ export const Shell = ({
    texture,
    stage,
    children,
+   fit = "stretch",
+   flush = false,
 }: ShellProps) => (
-   <div aria-hidden="true" style={shell}>
+   <div
+      aria-hidden="true"
+      style={flush ? { ...shell, background: "transparent" } : shell}
+   >
       <div style={{ ...layer, ...texture }} />
       <div
          style={{
@@ -49,15 +75,19 @@ export const Shell = ({
             background: `radial-gradient(circle at ${focus}, ${tint}1f, transparent 60%)`,
          }}
       />
-      <svg
-         aria-hidden="true"
-         viewBox={VIEWBOX}
-         preserveAspectRatio="none"
-         style={svgFill}
-      >
-         {stage}
-      </svg>
-      {children}
+      <div style={fit === "contain" ? framed : inner}>
+         <div style={fit === "contain" ? fitted : inner}>
+            <svg
+               aria-hidden="true"
+               viewBox={VIEWBOX}
+               preserveAspectRatio="none"
+               style={svgFill}
+            >
+               {stage}
+            </svg>
+            {children}
+         </div>
+      </div>
    </div>
 );
 

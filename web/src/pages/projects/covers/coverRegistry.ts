@@ -1,9 +1,10 @@
 import type { ComponentType } from "react";
 import { lazy } from "react";
 
-interface SceneCoverProps {
+export interface SceneCoverProps {
    tint: string;
    variant?: string;
+   flush?: boolean;
 }
 
 type SceneComponent = ComponentType<SceneCoverProps>;

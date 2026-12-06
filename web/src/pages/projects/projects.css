@@ -131,6 +131,26 @@ html[data-motion="full"] .project-card:has(:focus-visible) {
    min-width: 0;
 }
 
+.project-cover--bleed {
+   position: relative;
+   border-radius: 20px 20px 0 0;
+}
+
+@media (min-width: 640px) {
+   .project-card--wide .project-cover--bleed,
+   .project-card--spotlight .project-cover--bleed {
+      grid-area: 1 / 1;
+      height: 100%;
+      aspect-ratio: auto;
+      border-radius: inherit;
+   }
+
+   .project-card--wide .project-card-body,
+   .project-card--spotlight .project-card-body {
+      grid-area: 1 / 2;
+   }
+}
+
 .project-card-body {
    display: flex;
    flex-direction: column;
@@ -583,22 +603,17 @@ html[data-motion="full"] .project-card:has(:focus-visible) {
 @media (min-width: 640px) {
    .project-card--wide,
    .project-card--spotlight {
+      --wide-cover: 51%;
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-columns: var(--wide-cover) minmax(0, 1fr);
       align-items: stretch;
-   }
-
-   .project-card--wide .project-cover,
-   .project-card--spotlight .project-cover {
-      align-self: center;
-      width: 100%;
-      height: auto;
-      border-bottom: 0;
    }
 
    .project-card--wide .project-card-body,
    .project-card--spotlight .project-card-body {
+      position: relative;
       padding: 28px;
+      padding-left: 32px;
    }
 
    .project-card--wide .project-card-title,
@@ -619,14 +634,10 @@ html[data-motion="full"] .project-card:has(:focus-visible) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
    }
 
-   .project-card--wide,
-   .project-card--spotlight {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-   }
-
    .project-card--wide .project-card-body,
    .project-card--spotlight .project-card-body {
       padding: 32px;
+      padding-left: 36px;
    }
 
    .project-card--wide .project-card-title,

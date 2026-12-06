@@ -11,6 +11,7 @@ import { BASE_GRADIENT } from "./kit/sceneTokens";
 interface ProjectCoverProps {
    projectId: number;
    accent: string;
+   bleed?: boolean;
 }
 
 const SCENE_MOUNT_MARGIN = "300px 0px";
@@ -21,7 +22,7 @@ const FILL: CSSProperties = { position: "absolute", inset: 0 };
 
 const SCENE_FAILED = <div style={{ ...FILL, background: SCENE_PLACEHOLDER }} />;
 
-const ProjectCover = ({ projectId, accent }: ProjectCoverProps) => {
+const ProjectCover = ({ projectId, accent, bleed }: ProjectCoverProps) => {
    const cover = getProjectCover(projectId);
    const frameRef = useRef<HTMLDivElement>(null);
    const nearViewport = useInView(frameRef, { margin: SCENE_MOUNT_MARGIN });
@@ -46,6 +47,7 @@ const ProjectCover = ({ projectId, accent }: ProjectCoverProps) => {
                      key={preference}
                      tint={accent}
                      variant={cover.variant}
+                     flush={bleed}
                   />
                </Suspense>
             </ErrorBoundary>
@@ -60,16 +62,17 @@ const ProjectCover = ({ projectId, accent }: ProjectCoverProps) => {
       );
    }
 
+   const surface: CSSProperties = bleed
+      ? { background: "transparent" }
+      : { position: "relative", background: "#121211" };
+
    return (
       <div
          ref={frameRef}
-         className="project-cover"
-         style={{
-            position: "relative",
-            overflow: "hidden",
-            borderBottom: "1px solid rgba(255,255,255,0.06)",
-            background: "#121211",
-         }}
+         className={
+            bleed ? "project-cover project-cover--bleed" : "project-cover"
+         }
+         style={{ ...surface, overflow: "hidden" }}
       >
          {media}
 
@@ -77,8 +80,9 @@ const ProjectCover = ({ projectId, accent }: ProjectCoverProps) => {
             aria-hidden="true"
             style={{
                ...FILL,
-               background:
-                  "linear-gradient(180deg, transparent 72%, rgb(10 10 10 / 0.85) 100%)",
+               background: bleed
+                  ? "none"
+                  : "linear-gradient(180deg, transparent 72%, rgb(10 10 10 / 0.85) 100%)",
                pointerEvents: "none",
             }}
          />

@@ -119,7 +119,11 @@ const ProjectCard = ({
          }}
          whileHover={lift}
       >
-         <ProjectCover projectId={data.id} accent={colors.accent} />
+         <ProjectCover
+            projectId={data.id}
+            accent={colors.accent}
+            bleed={wide}
+         />
 
          <div className="project-card-body">
             <ProjectCardHeader
