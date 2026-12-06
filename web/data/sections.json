@@ -127,6 +127,7 @@
          "copy_link": "Copy link",
          "link_copied": "Link copied",
          "copy_failed": "Copy failed",
+         "written_in": "Written in {language}",
          "demos": {
             "13": "How the cutover works",
             "49": "How it works",

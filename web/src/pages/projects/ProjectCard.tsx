@@ -27,6 +27,7 @@ interface ProjectCardProps {
    index?: number;
    entering?: boolean;
    spotlight?: boolean;
+   wide?: boolean;
    layoutKey?: string;
    onOpen?: (project: ProjectWithCategory) => void;
    ref?: Ref<HTMLDivElement>;
@@ -62,6 +63,7 @@ const ProjectCard = ({
    index = 0,
    entering = false,
    spotlight = false,
+   wide = false,
    layoutKey,
    onOpen,
    ref,
@@ -94,7 +96,7 @@ const ProjectCard = ({
    return (
       <motion.div
          ref={composedRef}
-         className={`glass-card project-card${spotlight ? " project-card--spotlight" : ""}`}
+         className={`glass-card project-card${spotlight ? " project-card--spotlight" : ""}${wide ? " project-card--wide" : ""}`}
          style={{ "--project-accent": colors.accent } as CSSProperties}
          layout="position"
          layoutDependency={layoutKey}

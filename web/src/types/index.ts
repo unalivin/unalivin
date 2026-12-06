@@ -244,6 +244,7 @@ export interface Project {
    date: string;
    status: ProjectStatus;
    version?: string;
+   language?: string;
    tools_tech: string[];
    features: string[];
    github: string;
@@ -459,6 +460,7 @@ interface ProjectModalCopy {
    copy_link: string;
    link_copied: string;
    copy_failed: string;
+   written_in: string;
    wip: { title: string; body: string };
    demos: Record<string, string>;
 }

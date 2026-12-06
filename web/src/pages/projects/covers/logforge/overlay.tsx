@@ -2,7 +2,7 @@ import { GREEN, RED } from "@/constants/theme";
 import { Label, Packet } from "../kit/primitives";
 import { W40, W55 } from "../kit/sceneTokens";
 import type { TintProps } from "../kit/sceneTokens";
-import { FRONT_ENDS, VIOLET } from "./layout";
+import { FRONT_ENDS, WIP_ORANGE } from "./layout";
 import {
    AUDIT_PACKET,
    CASE_PACKET,
@@ -39,7 +39,7 @@ const Overlay = ({ tint }: TintProps) => {
          <Label at={[244, 13]} color={head}>
             DETECT
          </Label>
-         <Label at={[299, 9.5]} color={VIOLET} centered>
+         <Label at={[299, 9.5]} color={WIP_ORANGE} centered>
             WIP
          </Label>
 

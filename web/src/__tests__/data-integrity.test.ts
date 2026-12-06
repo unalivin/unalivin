@@ -27,6 +27,26 @@ describe("portfolio data invariants", () => {
       }
    });
 
+   it("declares an implementation language only where it is known", () => {
+      for (const project of allProjects) {
+         if (project.language === undefined) continue;
+         expect(typeof project.language).toBe("string");
+         expect(project.language.trim()).not.toBe("");
+      }
+   });
+
+   it("keeps one project, so it is the wide featured card", () => {
+      expect(projectsData.featured_projects.length).toBeGreaterThan(0);
+      expect(projectsData.featured_projects[0].title).toBe("LogForge-SIEM");
+      const categories = [
+         ...projectsData.featured_projects,
+         ...projectsData.collaborative_projects,
+         ...projectsData.other_projects,
+         ...projectsData.community_projects.filter(Boolean),
+      ];
+      expect(categories).toHaveLength(1);
+   });
+
    it("uses valid project and contact URLs", () => {
       for (const project of allProjects) {
          expect(() => new URL(project.github)).not.toThrow();

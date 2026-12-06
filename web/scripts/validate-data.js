@@ -508,6 +508,7 @@ const SECTION_EXTRAS = {
          copy_link: [],
          link_copied: [],
          copy_failed: [],
+         written_in: ["language"],
          wip: { title: [], body: [] },
       },
    },
@@ -1111,6 +1112,9 @@ function checkStatus(project, path) {
    }
    if (project?.version !== undefined && !SEMVER.test(project.version)) {
       fail(`${path}.version`, "must be a bare semver like 2.28.1 or 0.1.0-dev");
+   }
+   if (project?.language !== undefined) {
+      requireString(project.language, `${path}.language`);
    }
 }
 

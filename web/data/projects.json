@@ -8,6 +8,7 @@
          "date": "December 2026",
          "status": "wip",
          "version": "0.1.0-dev",
+         "language": "Rust",
          "tools_tech": ["Rust", "SQLite", "FTS5", "clap", "winit"],
          "features": [
             "Seven parsers behind format detection: RFC 3164, RFC 5424, JSON lines, CEF, LEEF, web access logs and key=value, each line kept with its original text",

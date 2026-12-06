@@ -50,6 +50,8 @@
    --ch-glass: 30 30 29;
    --ch-glass-h: 44 44 42;
    --ch-bg-mid: 21 21 20;
+   --wip: 224 129 58;
+   --wip-text: #f0a463;
 }
 
 @layer base {

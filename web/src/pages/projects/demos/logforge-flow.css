@@ -97,6 +97,13 @@
    white-space: nowrap;
 }
 
+@media (max-width: 480px) {
+   .lf-step-label {
+      font-size: 9px;
+      letter-spacing: 0;
+   }
+}
+
 .lf-detail {
    display: flex;
    flex-direction: column;

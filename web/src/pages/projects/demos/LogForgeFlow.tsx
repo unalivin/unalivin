@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { useInView } from "motion/react";
 import { getLogForgeDemoCopy } from "@data/demos";
@@ -7,11 +7,20 @@ import type { LogForgeStageId } from "@/types";
 import LogIcon from "../covers/logforge/icons";
 import type { LogIconName } from "../covers/logforge/icons";
 import type { ProjectDemoProps } from "./demoRegistry";
+import {
+   INITIAL_FLOW,
+   advanceStage,
+   nextDelay,
+   pickStage,
+   type FlowState,
+} from "./flowAutoplay";
 import "./logforge-flow.css";
 
 const COPY = getLogForgeDemoCopy();
 const STAGES = COPY.stages;
 const STEP_MS = 4600;
+const IDLE_MS = 4000;
+const IN_VIEW = { amount: 0.5 } as const;
 
 const STAGE_ICONS: Record<LogForgeStageId, LogIconName> = {
    ingest: "file",
@@ -25,26 +34,35 @@ const STAGE_ICONS: Record<LogForgeStageId, LogIconName> = {
 const LogForgeFlow = ({ accent }: ProjectDemoProps) => {
    const { reducedMotion } = useMotionPreference();
    const frameRef = useRef<HTMLDivElement>(null);
-   const inView = useInView(frameRef, { amount: 0.4 });
-   const [active, setActive] = useState(0);
-   const [userPicked, setUserPicked] = useState(false);
+   const inView = useInView(frameRef, IN_VIEW);
+   const playing = inView && !reducedMotion;
+   const [session, setSession] = useState({ playing, flow: INITIAL_FLOW });
+   if (session.playing !== playing) {
+      setSession({ playing, flow: INITIAL_FLOW });
+   }
+   const flow = session.flow;
+   const setFlow = (update: (state: FlowState) => FlowState) =>
+      setSession((state) => ({ ...state, flow: update(state.flow) }));
 
    useEffect(() => {
-      if (!inView || reducedMotion || userPicked) return;
+      if (!playing) return;
       const id = setTimeout(
-         () => setActive((index) => (index + 1) % STAGES.length),
-         STEP_MS,
+         () => setFlow((state) => advanceStage(state, STAGES.length)),
+         nextDelay(flow, {
+            stepMs: STEP_MS,
+            idleMs: IDLE_MS,
+            now: Date.now(),
+         }),
       );
       return () => clearTimeout(id);
-   }, [inView, reducedMotion, userPicked, active]);
+   }, [playing, flow]);
 
-   const pick = (index: number) => {
-      setUserPicked(true);
-      setActive(index);
-   };
+   const pick = useCallback((index: number) => {
+      setFlow(() => pickStage(index, Date.now()));
+   }, []);
 
-   const stage = STAGES[active];
-   const progress = active / (STAGES.length - 1);
+   const stage = STAGES[flow.stage];
+   const progress = flow.stage / (STAGES.length - 1);
 
    return (
       <div
@@ -65,10 +83,10 @@ const LogForgeFlow = ({ accent }: ProjectDemoProps) => {
                <button
                   key={item.id}
                   type="button"
-                  aria-pressed={index === active}
+                  aria-pressed={index === flow.stage}
                   className="lf-step"
-                  data-active={index === active || undefined}
-                  data-done={index < active || undefined}
+                  data-active={index === flow.stage || undefined}
+                  data-done={index < flow.stage || undefined}
                   onClick={() => pick(index)}
                >
                   <span className="lf-step-icon">

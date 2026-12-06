@@ -142,6 +142,22 @@ const ProjectModalBody = ({
             gap: 20,
          }}
       >
+         {project.language && (
+            <motion.p
+               {...fadeInUpProps(0.15)}
+               style={{
+                  marginBottom: -8,
+                  color: TEXT_MUTED,
+                  fontFamily: MONO_FONT,
+                  fontSize: isMobile ? 11 : 12,
+               }}
+            >
+               {fillTemplate(modalCopy.written_in, {
+                  language: project.language,
+               })}
+            </motion.p>
+         )}
+
          <motion.p
             {...fadeInUpProps(0.18)}
             style={{

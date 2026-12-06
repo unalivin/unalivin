@@ -44,6 +44,7 @@ const ProjectGrid = ({
                   index={idx}
                   entering={hasFiltered}
                   spotlight={project.id === spotlightProjectId}
+                  wide={idx === 0 && project.category === "Featured"}
                   layoutKey={layoutKey}
                   onOpen={onOpenProject}
                />
