@@ -107,23 +107,23 @@
 .cal-cell,
 .cal-swatch {
    border-radius: 3px;
-   background: rgb(var(--ch-white) / 0.05);
+   background: #151b23;
 }
 
 :is(.cal-cell, .cal-swatch)[data-level="1"] {
-   background: #262626;
+   background: #033a16;
 }
 
 :is(.cal-cell, .cal-swatch)[data-level="2"] {
-   background: #555552;
+   background: #196c2e;
 }
 
 :is(.cal-cell, .cal-swatch)[data-level="3"] {
-   background: #948f86;
+   background: #2ea043;
 }
 
 :is(.cal-cell, .cal-swatch)[data-level="4"] {
-   background: #e4dfd6;
+   background: #56d364;
 }
 
 .cal-cell[data-today] {
