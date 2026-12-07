@@ -107,7 +107,7 @@
 .cal-cell,
 .cal-swatch {
    border-radius: 3px;
-   background: #151b23;
+   background: #232321;
 }
 
 :is(.cal-cell, .cal-swatch)[data-level="1"] {
