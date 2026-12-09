@@ -232,7 +232,7 @@ export interface StatsCopy {
    platforms: PlatformsCopy;
 }
 
-export type ProjectStatus = "active" | "beta" | "wip" | "complete";
+export type ProjectStatus = "active" | "beta" | "qa" | "complete";
 
 export type ProjectFilter =
    "All" | "Featured" | "Community" | "Collab" | "Others";
@@ -461,7 +461,7 @@ interface ProjectModalCopy {
    link_copied: string;
    copy_failed: string;
    written_in: string;
-   wip: { title: string; body: string };
+   qa: { title: string; body: string };
    demos: Record<string, string>;
 }
 
@@ -520,7 +520,7 @@ export interface SectionCopyMap extends Record<string, SectionCopy> {
       };
       search: ProjectSearchCopy;
       filters: Record<ProjectFilter, string>;
-      card: { spotlight: string; evidence_label: string; wip: string };
+      card: { spotlight: string; evidence_label: string; qa: string };
       project_status: Record<ProjectStatus, string>;
       evidence: { aws: string; live: string; source: string };
       open_source: Record<

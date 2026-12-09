@@ -8,10 +8,11 @@ import { getProjectDemo } from "@pages/projects/demos/demoRegistry";
 
 const LOGFORGE_ID = 62;
 
-describe("LogForge-SIEM work in progress entry", () => {
-   it("is listed as a work in progress with a cover and a demo", () => {
+describe("LogForge-SIEM internal testing entry", () => {
+   it("is listed as in internal testing with a cover and a demo", () => {
       const project = getAllProjects().find((item) => item.id === LOGFORGE_ID);
-      expect(project?.status).toBe("wip");
+      expect(project?.status).toBe("qa");
+      expect(project?.version).toBe("0.1.0-rc.1");
       expect(project?.title).toBe("LogForge-SIEM");
       expect(getProjectCover(LOGFORGE_ID)).toBeDefined();
       expect(getProjectDemo(LOGFORGE_ID)?.label).toBeTruthy();

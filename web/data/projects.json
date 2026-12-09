@@ -6,8 +6,8 @@
          "title": "LogForge-SIEM",
          "description": "A local-first SIEM that lives in one SQLite file. It reads syslog, JSON, CEF, LEEF, key=value and web access logs, strips secrets before anything is written to disk, correlates events with six kinds of detection rule and turns alerts into cases with a tamper-evident audit trail. A desktop GUI, a terminal UI and a command line all work on the same database.",
          "date": "December 2026",
-         "status": "wip",
-         "version": "0.1.0-dev",
+         "status": "qa",
+         "version": "0.1.0-rc.1",
          "language": "Rust",
          "tools_tech": ["Rust", "SQLite", "FTS5", "clap", "winit"],
          "features": [
@@ -33,7 +33,7 @@
                "Detection state is persisted per rule, which keeps a half-filled window alive across a restart.",
                "The GUI, the terminal UI and the CLI call one service layer instead of each talking to the database."
             ],
-            "outcome": "In development and not released yet. The pipeline, rule engine, case workflow and all three front ends exist in the repository; the rule library, the interface and the documentation are still being worked on."
+            "outcome": "In internal testing. The pipeline, rule engine, case workflow and all three front ends work end to end, and the build is now a release candidate that goes through a full test pass internally before any public release. The rule library, the interface and the documentation are still being written."
          }
       }
    ],

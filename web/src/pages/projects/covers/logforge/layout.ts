@@ -1,6 +1,6 @@
 import type { Box } from "../kit/sceneTokens";
 
-export const WIP_ORANGE = "#e0813a";
+export const QA_CYAN = "#8fd3e8";
 
 export const LANE_Y = 54;
 export const LANE_FROM = 30;

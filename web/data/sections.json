@@ -98,13 +98,13 @@
       "card": {
          "spotlight": "Spotlight",
          "evidence_label": "Project status and evidence",
-         "wip": "WIP"
+         "qa": "QA"
       },
       "project_status": {
          "active": "Active",
          "beta": "Beta",
          "complete": "Complete",
-         "wip": "In development"
+         "qa": "Internal testing"
       },
       "evidence": {
          "aws": "Published on aws-samples",
@@ -134,9 +134,9 @@
             "52": "How it runs",
             "62": "How it works"
          },
-         "wip": {
-            "title": "Work in progress",
-            "body": "This project is in active development and has no stable release yet. Interfaces and behaviour can still change, and some of what is described here may not be finished."
+         "qa": {
+            "title": "In internal testing",
+            "body": "This is a release candidate going through a full test pass inside the team before it is released. Until that finishes, interfaces and behaviour can still change, and it is not ready for outside use."
          }
       },
       "open_source_digest": {

@@ -480,8 +480,8 @@ const SECTION_EXTRAS = {
          filter_count_one: ["filter", "count"],
          filter_count_many: ["filter", "count"],
       },
-      card: { spotlight: [], evidence_label: [], wip: [] },
-      project_status: { active: [], beta: [], wip: [], complete: [] },
+      card: { spotlight: [], evidence_label: [], qa: [] },
+      project_status: { active: [], beta: [], qa: [], complete: [] },
       evidence: { aws: [], live: [], source: [] },
       open_source: {
          merged: [],
@@ -509,7 +509,7 @@ const SECTION_EXTRAS = {
          link_copied: [],
          copy_failed: [],
          written_in: ["language"],
-         wip: { title: [], body: [] },
+         qa: { title: [], body: [] },
       },
    },
    achievements: {
@@ -1096,7 +1096,7 @@ if (Array.isArray(services)) {
    }
 }
 
-const PROJECT_STATUSES = new Set(["active", "beta", "wip", "complete"]);
+const PROJECT_STATUSES = new Set(["active", "beta", "qa", "complete"]);
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const PROJECT_DATE =
    /^(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/;
@@ -1108,7 +1108,7 @@ const projectSlug = (title) =>
 
 function checkStatus(project, path) {
    if (!PROJECT_STATUSES.has(project?.status)) {
-      fail(`${path}.status`, "must be active, beta, wip, or complete");
+      fail(`${path}.status`, "must be active, beta, qa, or complete");
    }
    if (project?.version !== undefined && !SEMVER.test(project.version)) {
       fail(`${path}.version`, "must be a bare semver like 2.28.1 or 0.1.0-dev");

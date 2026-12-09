@@ -19,7 +19,7 @@ import {
 } from "@/constants/theme";
 import type { CategoryColors, ProjectWithCategory } from "./projectConstants";
 import { getProjectDemo } from "./demos/demoRegistry";
-import { WipNotice } from "./ProjectWip";
+import { QaNotice } from "./ProjectQa";
 
 const { demo: DEMO_COPY, common: COMMON_COPY } = getUiCopy();
 
@@ -328,9 +328,9 @@ const ProjectModalBody = ({
             </Section>
          )}
 
-         {project.status === "wip" && (
+         {project.status === "qa" && (
             <motion.div {...fadeInUpProps(0.39)}>
-               <WipNotice />
+               <QaNotice />
             </motion.div>
          )}
       </div>

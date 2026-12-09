@@ -24,7 +24,7 @@ import {
 } from "./projectConstants";
 import { projectShareUrl, projectSlug } from "@utils/projectLink";
 import { EvidenceBadges } from "./ProjectCardHeader";
-import { WipTag } from "./ProjectWip";
+import { QaTag } from "./ProjectQa";
 
 interface ProjectModalHeaderProps {
    project: ProjectWithCategory;
@@ -107,7 +107,7 @@ const ProjectModalHeader = ({
             >
                {project.title}
             </h2>
-            {project.status === "wip" && <WipTag />}
+            {project.status === "qa" && <QaTag />}
          </div>
 
          <div

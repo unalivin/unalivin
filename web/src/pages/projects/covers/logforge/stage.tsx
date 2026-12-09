@@ -29,7 +29,7 @@ import {
    SERVICE,
    SOURCE_SLOTS,
    STORE,
-   WIP_ORANGE,
+   QA_CYAN,
    centerX,
 } from "./layout";
 import {
@@ -380,7 +380,7 @@ const Stage = ({ tint }: TintProps) => (
          width={30}
          height={11}
          rx={5.5}
-         fill={`${WIP_ORANGE}2e`}
+         fill={`${QA_CYAN}2e`}
       />
    </>
 );
